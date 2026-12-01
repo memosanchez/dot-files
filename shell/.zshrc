@@ -78,6 +78,10 @@ if command -v mise &>/dev/null; then
   eval "$(mise activate zsh)"
 fi
 
+## Terraform completion (terraform answers its own completion requests)
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C terraform terraform
+
 ## User local bin
 path_prepend "$HOME/.local/bin"
 

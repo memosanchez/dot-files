@@ -18,8 +18,11 @@ The `setup.sh` script handles the installation process:
 2. Installs Homebrew packages from the `Brewfile`. If one fails (e.g. a
    formula Homebrew renamed), setup warns and carries on; fix the `Brewfile`
    and rerun `brew bundle --file=Brewfile` from the repo
-3. Copies configurations to `$HOME`, backing up anything it overwrites
-4. Installs the tools in `mise/conf.d/dotfiles.toml` (`mise install`): node,
+3. Installs NumPy into gcloud's virtualenv, so IAP tunnels run faster and
+   stop warning about it. The gcloud cask rebuilds that virtualenv on every
+   upgrade; rerun `./setup.sh` if the warning returns
+4. Copies configurations to `$HOME`, backing up anything it overwrites
+5. Installs the tools in `mise/conf.d/dotfiles.toml` (`mise install`): node,
    terraform, and global npm CLIs. If it fails (e.g. offline), setup warns and
    carries on; rerun `mise install` later
 

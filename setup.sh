@@ -239,6 +239,16 @@ else
   echo "   Install manually: https://brew.sh"
 fi
 
+## Install NumPy into gcloud's virtualenv
+# NumPy speeds up IAP tunnels, and the gcloud cask rebuilds this virtualenv
+# on every upgrade, so it has to go back in after brew bundle.
+gcloud_pip="$HOME/.config/gcloud/virtenv/bin/pip3"
+if [ -x "$gcloud_pip" ]; then
+  echo "☁️  Installing NumPy into gcloud's virtualenv..."
+  "$gcloud_pip" install --quiet --disable-pip-version-check numpy \
+    || echo "⚠️  NumPy install failed. Rerun \`${gcloud_pip} install numpy\` once you're back online."
+fi
+
 # Sync every directory in the manifest to its destination
 for entry in "${sync_manifest[@]}"; do
   name="${entry%%:*}"

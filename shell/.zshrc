@@ -78,6 +78,10 @@ if command -v mise &>/dev/null; then
   eval "$(mise activate zsh)"
 fi
 
+## Terraform completion (terraform answers its own completion requests)
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C terraform terraform
+
 ## User local bin
 path_prepend "$HOME/.local/bin"
 
@@ -90,8 +94,6 @@ path_prepend "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/bin"
 if [ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/completion.zsh.inc" ]; then
   source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk/completion.zsh.inc"
 fi
-### Let gcloud import Homebrew site-packages (NumPy for IAP tunnels)
-export CLOUDSDK_PYTHON_SITEPACKAGES=1
 
 # Machine-specific overrides (not tracked in dotfiles)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

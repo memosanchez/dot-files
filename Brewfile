@@ -46,5 +46,14 @@ brew "awscli"
 # Google Cloud SQL Auth Proxy
 brew "cloud-sql-proxy"
 
+# NumPy for gcloud's Python; speeds up IAP TCP tunnels and silences the warning
+# Referenced in: shell/.zshrc (CLOUDSDK_PYTHON_SITEPACKAGES)
+brew "numpy"
+
+# Google Cloud CLI (gcloud, bq, gsutil)
+# Referenced in: shell/.zshrc (Google Cloud SDK PATH and completion)
+# greedy: the cask claims to self-update but never does unprompted
+cask "gcloud-cli", greedy: true
+
 # Monospaced font with programming ligatures
 cask "font-fira-code"

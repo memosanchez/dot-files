@@ -52,7 +52,8 @@ brew "numpy"
 
 # Google Cloud CLI (gcloud, bq, gsutil)
 # Referenced in: shell/.zshrc (Google Cloud SDK PATH and completion)
-cask "gcloud-cli"
+# greedy: the cask claims to self-update but never does unprompted
+cask "gcloud-cli", greedy: true
 
 # Monospaced font with programming ligatures
 cask "font-fira-code"

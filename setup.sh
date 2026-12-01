@@ -239,9 +239,9 @@ else
   echo "   Install manually: https://brew.sh"
 fi
 
-## Give gcloud NumPy
-# gcloud runs in its own virtualenv, out of Homebrew's reach; NumPy there
-# speeds up IAP tunnels.
+## Install NumPy into gcloud's virtualenv
+# NumPy speeds up IAP tunnels, and the gcloud cask rebuilds this virtualenv
+# on every upgrade, so it has to go back in after brew bundle.
 gcloud_pip="$HOME/.config/gcloud/virtenv/bin/pip3"
 if [ -x "$gcloud_pip" ]; then
   echo "☁️  Installing NumPy into gcloud's virtualenv..."

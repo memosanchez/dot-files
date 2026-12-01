@@ -47,8 +47,7 @@ brew "awscli"
 brew "cloud-sql-proxy"
 
 # Google Cloud CLI (gcloud, bq, gsutil)
-# Referenced in: shell/.zshrc (Google Cloud SDK PATH and completion),
-#   setup.sh (NumPy for gcloud's virtualenv)
+# Referenced in: shell/.zshrc (PATH and completion), setup.sh (NumPy for its virtualenv)
 # greedy: the cask claims to self-update but never does unprompted
 cask "gcloud-cli", greedy: true
 

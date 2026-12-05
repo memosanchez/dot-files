@@ -9,6 +9,7 @@ node_modules
 TODO
 **/.claude/settings.local.json
 .claude/worktrees
+.archify/
 CC-*.md
 CONTEXT.md
 GLOSSARY.md

@@ -56,16 +56,15 @@ Global user-level settings for Claude Code. Includes:
   - Sensitive file reads (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`)
 
 #### Plugins
-All entries reference the `claude-plugins-official` marketplace.
+Entries come from the `claude-plugins-official` marketplace unless noted.
 
 Enabled:
 - **context7** — fetch up-to-date library/framework documentation
 - **frontend-design** — production-grade frontend component generation
 - **linear** — Linear issue tracking and project management (OAuth)
 - **playwright** — browser automation, testing, screenshots
-- **typescript-lsp** — TypeScript language server integration
 - **commit-commands** — git commit/push/PR helpers
-- **terraform** — Terraform registry lookups and HCP workspace tools
+- **diagram-design** — branded architecture, flowchart, sequence, and chart diagrams as HTML/SVG/PNG. From the `cathrynlavery/diagram-design` GitHub marketplace, registered under `extraKnownMarketplaces`
 
 Explicitly disabled (kept in file for documentation):
 - **vercel** — Vercel deploy / project management

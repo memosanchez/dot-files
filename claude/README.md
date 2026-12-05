@@ -260,6 +260,6 @@ Then use with `/my-command` in Claude Code sessions.
 
 ## References
 
-- [Claude Code Documentation](https://docs.anthropic.com/claude/docs/claude-code)
-- [Settings Reference](https://docs.anthropic.com/claude/docs/claude-code/settings)
-- [Slash Commands Guide](https://docs.anthropic.com/claude/docs/claude-code/slash-commands)
+- [Claude Code Documentation](https://code.claude.com/docs/en/overview)
+- [Settings Reference](https://code.claude.com/docs/en/settings)
+- [Skills and Custom Commands](https://code.claude.com/docs/en/skills)

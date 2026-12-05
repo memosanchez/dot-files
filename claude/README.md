@@ -45,7 +45,7 @@ Global user-level settings for Claude Code. Includes:
   - Shell utilities (ls, diff, wc, which, jq, rg)
   - Version checks (python, node, npm)
   - Docker read operations (ps, images, logs)
-  - WebFetch for documentation sites (anthropic, github, stackoverflow, MDN)
+  - WebFetch for documentation sites (Claude Code and Claude Platform docs, github, stackoverflow, MDN)
 
 - **deny**: Dangerous commands that are explicitly blocked
   - Destructive file operations (`rm -rf`, `dd`, `mkfs`)

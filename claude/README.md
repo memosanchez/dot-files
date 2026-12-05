@@ -72,7 +72,7 @@ Explicitly disabled (kept in file for documentation):
 
 #### Status Line
 Custom status line displaying model name and context window usage:
-- Model name with color coding: Sonnet (cyan), Opus (magenta), Haiku (green)
+- Model name with color coding: Sonnet (cyan), Opus (magenta), Haiku (green), Fable (blue)
 - Context window usage percentage with color coding: green (< 60%), yellow (60-79%), red (80%+)
 
 #### Environment Variables

@@ -45,7 +45,7 @@ Global user-level settings for Claude Code. Includes:
   - Shell utilities (ls, diff, wc, which, jq, rg)
   - Version checks (python, node, npm)
   - Docker read operations (ps, images, logs)
-  - WebFetch for documentation sites (anthropic, github, stackoverflow, MDN)
+  - WebFetch for documentation sites (Claude Code and Claude Platform docs, github, stackoverflow, MDN)
 
 - **deny**: Dangerous commands that are explicitly blocked
   - Destructive file operations (`rm -rf`, `dd`, `mkfs`)
@@ -55,27 +55,23 @@ Global user-level settings for Claude Code. Includes:
   - Dangerous permission changes (`chmod -R 777`)
   - Sensitive file reads (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`)
 
-#### Hooks
-- **SessionStart (compact)**: Re-injects key reminders after auto-compaction to prevent Claude from forgetting preferences in long conversations
-
 #### Plugins
-All entries reference the `claude-plugins-official` marketplace.
+Entries come from the `claude-plugins-official` marketplace unless noted.
 
 Enabled:
 - **context7** — fetch up-to-date library/framework documentation
 - **frontend-design** — production-grade frontend component generation
 - **linear** — Linear issue tracking and project management (OAuth)
 - **playwright** — browser automation, testing, screenshots
-- **typescript-lsp** — TypeScript language server integration
 - **commit-commands** — git commit/push/PR helpers
-- **terraform** — Terraform registry lookups and HCP workspace tools
+- **diagram-design** — branded architecture, flowchart, sequence, and chart diagrams as HTML/SVG/PNG. From the `cathrynlavery/diagram-design` GitHub marketplace, registered under `extraKnownMarketplaces`
 
 Explicitly disabled (kept in file for documentation):
 - **vercel** — Vercel deploy / project management
 
 #### Status Line
 Custom status line displaying model name and context window usage:
-- Model name with color coding: Sonnet (cyan), Opus (magenta), Haiku (green)
+- Model name with color coding: Sonnet (cyan), Opus (magenta), Haiku (green), Fable (blue)
 - Context window usage percentage with color coding: green (< 60%), yellow (60-79%), red (80%+)
 
 #### Environment Variables
@@ -263,6 +259,6 @@ Then use with `/my-command` in Claude Code sessions.
 
 ## References
 
-- [Claude Code Documentation](https://docs.anthropic.com/claude/docs/claude-code)
-- [Settings Reference](https://docs.anthropic.com/claude/docs/claude-code/settings)
-- [Slash Commands Guide](https://docs.anthropic.com/claude/docs/claude-code/slash-commands)
+- [Claude Code Documentation](https://code.claude.com/docs/en/overview)
+- [Settings Reference](https://code.claude.com/docs/en/settings)
+- [Skills and Custom Commands](https://code.claude.com/docs/en/skills)

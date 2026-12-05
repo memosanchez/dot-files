@@ -114,19 +114,6 @@
       "Edit(**/.ssh/**)"
     ]
   },
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "echo 'Reminder: Use built-in tools (Read, Grep, Glob, Edit) instead of Bash equivalents. Check CLAUDE.md for full guidelines.'"
-          }
-        ]
-      }
-    ]
-  },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,

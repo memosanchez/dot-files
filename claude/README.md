@@ -55,9 +55,6 @@ Global user-level settings for Claude Code. Includes:
   - Dangerous permission changes (`chmod -R 777`)
   - Sensitive file reads (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`)
 
-#### Hooks
-- **SessionStart (compact)**: Re-injects key reminders after auto-compaction to prevent Claude from forgetting preferences in long conversations
-
 #### Plugins
 All entries reference the `claude-plugins-official` marketplace.
 

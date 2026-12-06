@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# Tests for claude/settings.json and the parts of claude/README.md that
-# document it. Reads the repo copies only; nothing in $HOME is touched.
+# Tests for claude/settings.json and the claude/README.md plugin list. Reads
+# the repo copies only; nothing in $HOME is touched.
 set -euo pipefail
 
 script_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -24,28 +24,26 @@ assert_equals() {
   fi
 }
 
-echo "— settings.json —"
-assert_equals "valid" "$(jq empty "$settings" 2>/dev/null && echo valid)" \
-  "parses as JSON"
+jq empty "$settings" \
+  || { echo "❌ claude/settings.json does not parse as JSON"; exit 1; }
 
 echo "— README plugin list —"
 # The README's Plugins section names every enabledPlugins entry, enabled or
 # disabled, as a "- **name**" bullet, and names nothing else.
-# `|| true` keeps a broken settings.json reporting here instead of aborting.
-settings_plugins="$(jq -r '.enabledPlugins | keys[] | split("@")[0]' "$settings" 2>/dev/null | sort)" || true
+settings_plugins="$(jq -r '.enabledPlugins | keys[] | split("@")[0]' "$settings" | sort)"
 readme_plugins="$(sed -n '/^#### Plugins/,/^#### /p' "$readme" \
-  | sed -n 's/^- \*\*\([a-z0-9-]*\)\*\*.*/\1/p' | sort)" || true
+  | sed -n 's/^- \*\*\([a-z0-9-]*\)\*\*.*/\1/p' | sort)"
 assert_equals "$settings_plugins" "$readme_plugins" \
   "names every enabledPlugins entry, and only those"
 
 echo "— status line colours —"
-statusline="$(jq -r '.statusLine.command' "$settings" 2>/dev/null)" || true
+statusline="$(jq -r '.statusLine.command' "$settings")"
 
 # Print the ANSI colour code the status line gives a model's name
 model_colour() {
   local line
   line="$(printf '{"model":{"display_name":"%s"},"context_window":{"used_percentage":42}}' "$1" \
-    | bash -c "$statusline" 2>/dev/null)" || true
+    | bash -c "$statusline")"
   line="${line#$'\033['}"
   printf '%s' "${line%%m*}"
 }

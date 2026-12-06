@@ -7,8 +7,7 @@ enforces what a script can check; these rules need a reviewer's judgement.
 
 - **Emoji indicators.** Include emoji indicators in console output, as
   `setup.sh` does (`🔄`, `🐚`, `🔧`, `✅`, `❌`).
-- **`rsync -avq --no-perms`.** Copy files with these flags, so permissions
-  follow the local umask instead of the repo's file modes.
+- **`rsync -avq --no-perms`.** Copy files with these flags.
 - **Return to the starting directory.** A script that changes directory goes
   back to where it was started before it finishes.
 
@@ -16,6 +15,4 @@ enforces what a script can check; these rules need a reviewer's judgement.
 
 - **Settings and their docs change together.** A change to
   `claude/settings.json` updates the section of `claude/README.md` that
-  documents it, in the same commit. `tests/settings-test.sh` checks the
-  plugin list and the status-line colours; every other section is the
-  reviewer's to check.
+  documents it, in the same commit.

@@ -27,6 +27,13 @@ assert_equals() {
   fi
 }
 
+# Pass when the last run_subject output contains the text
+assert_output_contains() {
+  local found=""
+  grep -qF -- "$1" <<<"$output" && found="$1"
+  assert_equals "$1" "$found" "$2"
+}
+
 # Each test gets a fresh fixture directory; gitconfig_path can override the
 # first argument passed to the subject (e.g. for colon-separated lists)
 new_fixture() {
@@ -51,7 +58,7 @@ echo "— signing not configured —"
 new_fixture
 touch "$fixture/gitconfig"
 run_subject
-assert_equals "skipped" "$(echo "$output" | grep -q 'Skipped: signing is not configured' && echo skipped)" \
+assert_output_contains 'Skipped: signing is not configured' \
   "prints a skip notice when no signingkey or email is set"
 assert_equals "absent" "$([ -f "$fixture/allowed_signers" ] || echo absent)" \
   "does not create allowed_signers when nothing is configured"
@@ -91,7 +98,7 @@ printf -- '-----BEGIN OPENSSH PRIVATE KEY-----\n' > "$fixture/id_test"
 git config -f "$fixture/gitconfig" user.email "personal@example.com"
 git config -f "$fixture/gitconfig" user.signingkey "$fixture/id_test"
 run_subject
-assert_equals "skipped" "$(echo "$output" | grep -q 'no public key readable' && echo skipped)" \
+assert_output_contains 'no public key readable' \
   "refuses to copy private-key material and skips"
 assert_equals "absent" "$([ -f "$fixture/allowed_signers" ] || echo absent)" \
   "does not create allowed_signers on an unreadable key"
@@ -152,7 +159,7 @@ before="$(cat "$fixture/allowed_signers")"
 run_subject
 assert_equals "$before" "$(cat "$fixture/allowed_signers")" \
   "a second run leaves allowed_signers unchanged"
-assert_equals "configured" "$(echo "$output" | grep -q 'already configured' && echo configured)" \
+assert_output_contains 'already configured' \
   "a second run reports already configured"
 
 echo "— hand-edited file without trailing newline —"

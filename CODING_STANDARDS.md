@@ -1,0 +1,18 @@
+# Coding standards
+
+The rules a change to this repo is reviewed against. `scripts/check.sh`
+enforces what a script can check; these rules need a reviewer's judgement.
+
+## Shell scripts (`setup.sh`, `scripts/`)
+
+- **Emoji indicators.** Include emoji indicators in console output, as
+  `setup.sh` does (`🔄`, `🐚`, `🔧`, `✅`, `❌`).
+- **`rsync -avq --no-perms`.** Copy files with these flags.
+- **Return to the starting directory.** A script that changes directory goes
+  back to where it was started before it finishes.
+
+## Claude configuration (`claude/`)
+
+- **Settings and their docs change together.** A change to
+  `claude/settings.json` updates the section of `claude/README.md` that
+  documents it, in the same commit.

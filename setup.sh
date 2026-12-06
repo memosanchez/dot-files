@@ -166,7 +166,7 @@ sync_skills() {
   for live_skill_dir in "$destination"/skills/*/; do
     [ -f "${live_skill_dir}SKILL.md" ] || continue
     skill_name="$(basename "$live_skill_dir")"
-    if ! find "$name/skills" -mindepth 2 -maxdepth 2 -type d -name "$skill_name" | grep -q .; then
+    if [ -z "$(find "$name/skills" -mindepth 2 -maxdepth 2 -type d -name "$skill_name")" ]; then
       echo "⚠️  $destination/skills/$skill_name is not in this repo (stale rename or external skill) — consider deleting it"
     fi
   done
@@ -200,7 +200,7 @@ if [ -d "$script_directory" ]; then
   cd "$script_directory" || { echo "❌ Oops! Couldn't access the script directory."; exit 1; }
 
   # Check for uncommitted changes
-  if git status --porcelain | grep -q .; then
+  if [ -n "$(git status --porcelain)" ]; then
     echo "⚠️  Warning: You have uncommitted changes in this repository."
     read -p "   Continue anyway? (y/N) " -n 1 -r
     echo # Move to a new line

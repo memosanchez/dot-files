@@ -12,6 +12,9 @@ caller re-pointed at it), and `pr` with its diff-sketch visuals removed and
 Merge Danger included only for one-way doors.
 The cost is a manual upstream sync per release: a three-way merge against
 the upstream version last synced from, re-applying the local edits above.
+It stays manual on purpose: tooling written against upstream's layout would
+break whenever upstream reorganizes, and it has (skills moved between
+categories, the CONTEXT.md → GLOSSARY.md rename).
 Blob-matching files against upstream git history separates local edits from
 staleness. Codex metadata (`agents/` dirs) is stripped on vendoring; the
 `ask-matt` router and the `misc/` and `in-progress/` buckets are

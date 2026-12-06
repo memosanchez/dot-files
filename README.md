@@ -56,6 +56,7 @@ of any backup set, so a restore does not remove them.
 - `tests/` - Tests for the helper scripts, the `git gone` alias, and `claude/settings.json`
 - `docs/adr/` - Architecture decision records
 - `GLOSSARY.md` - Domain glossary for this repo
+- `CODING_STANDARDS.md` - Rules changes are reviewed against
 
 ## ✅ Checks
 

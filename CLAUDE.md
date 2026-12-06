@@ -31,9 +31,3 @@ file from the repo leaves the copy already in $HOME in place.
 
 See `GLOSSARY.md` for the domain glossary and `docs/adr/` for recorded
 decisions (notably: no sandbox seam in setup.sh - backups are the safety net).
-
-## Coding Conventions
-
-- Include emoji indicators in console output (🔄, 🐚, 🔧, ✅, ❌)
-- Use rsync with `-avq --no-perms` flags for file copying
-- Maintain original context (return to starting directory)

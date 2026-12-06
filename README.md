@@ -52,10 +52,17 @@ of any backup set, so a restore does not remove them.
 - `git/` - Git configuration files
 - `claude/` - Claude Code configuration files
 - `mise/` - Global mise config (tool versions, `.terraform-version` support)
-- `scripts/` - Helper scripts called by `setup.sh`
-- `tests/` - Fixture-based tests for the helper scripts and the `git gone` alias
+- `scripts/` - Helper scripts called by `setup.sh`, plus `check.sh`
+- `tests/` - Tests for the helper scripts, the `git gone` alias, and `claude/settings.json`
 - `docs/adr/` - Architecture decision records
 - `GLOSSARY.md` - Domain glossary for this repo
+
+## ✅ Checks
+
+`scripts/check.sh` runs ShellCheck over the shell scripts and every
+`tests/*-test.sh` suite under `/bin/bash` 3.2, the bash a fresh Mac runs
+setup with. Run it before committing. There's deliberately no CI: the checks
+are fast and local runs are enough for a personal dotfiles repo.
 
 ## 🔑 Per-Machine Configuration
 

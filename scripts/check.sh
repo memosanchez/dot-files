@@ -28,13 +28,13 @@ fi
 
 # Put /bin/bash first on PATH so `#!/usr/bin/env bash`, in the suites and in
 # the scripts they call, resolves to 3.2 rather than a newer Homebrew bash.
-bash32="$(mktemp -d)"
-trap 'rm -rf "$bash32"' EXIT
-ln -s /bin/bash "$bash32/bash"
+bash32_dir="$(mktemp -d)"
+trap 'rm -rf "$bash32_dir"' EXIT
+ln -s /bin/bash "$bash32_dir/bash"
 
 for suite in "$repo"/tests/*-test.sh; do
   name="tests/$(basename "$suite")"
-  if suite_output="$(PATH="$bash32:$PATH" /bin/bash "$suite" 2>&1)"; then
+  if suite_output="$(PATH="$bash32_dir:$PATH" /bin/bash "$suite" 2>&1)"; then
     pass "$name (${suite_output##*$'\n'})"
   else
     fail "$name"

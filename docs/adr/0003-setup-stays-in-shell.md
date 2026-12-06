@@ -6,8 +6,9 @@ code: we keep setup as Bash. Only shell runs on a fresh Mac (`/bin/bash`
 those are installed), and Homebrew's own installer needs bash, so some
 shell bootstrap stays whatever else we adopt. No dotfiles manager met
 the rest of what setup does: copy rather than link, never delete, keep a
-backup set per run with restore, flatten skill categories, and leave
-Claude Code free to write its own `~/.claude/settings.json`.
+backup set per run with restore, flatten skill categories, and keep
+`~/.claude/settings.json` a plain file Claude Code can write to without its
+writes landing in the repo.
 
 ## Considered Options
 

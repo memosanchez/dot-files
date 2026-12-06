@@ -5,10 +5,8 @@ enforces what a script can check; these rules need a reviewer's judgement.
 
 ## Shell scripts (`setup.sh`, `scripts/`)
 
-- **Emoji status lines.** Every line a script prints for the user leads with
-  an emoji: one per step (`📦`, `🔄`, `🍺`, `🐚`, `🔧`, `🧰`, `🔏`), `✅` for
-  success, `⚠️` for a warning the run continues past, `❌` for a failure that
-  stops it.
+- **Emoji indicators.** Include emoji indicators in console output, as
+  `setup.sh` does (`🔄`, `🐚`, `🔧`, `✅`, `❌`).
 - **`rsync -avq --no-perms`.** Copy files with these flags, so permissions
   follow the local umask instead of the repo's file modes.
 - **Return to the starting directory.** A script that changes directory goes

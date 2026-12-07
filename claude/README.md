@@ -59,14 +59,14 @@ Global user-level settings for Claude Code. Includes:
 Entries come from the `claude-plugins-official` marketplace unless noted.
 
 Enabled:
-- **context7** — fetch up-to-date library/framework documentation
+- **context7** — fetch up-to-date library/framework documentation (OAuth: sign in once per Mac via `/mcp`)
 - **frontend-design** — production-grade frontend component generation
 - **linear** — Linear issue tracking and project management (OAuth)
 - **playwright** — browser automation, testing, screenshots
-- **commit-commands** — git commit/push/PR helpers
 - **diagram-design** — branded architecture, flowchart, sequence, and chart diagrams as HTML/SVG/PNG. From the `cathrynlavery/diagram-design` GitHub marketplace, registered under `extraKnownMarketplaces`
 
 Explicitly disabled (kept in file for documentation):
+- **commit-commands** — git commit/push/PR helpers; `/ship`, `/implement` and `git gone` cover them
 - **vercel** — Vercel deploy / project management
 
 #### Status Line
@@ -105,14 +105,14 @@ skills/
 ├── general/
 │   └── grill-me/SKILL.md
 └── engineering/
-    └── pre-commit-check/SKILL.md
+    └── tdd/SKILL.md
 ```
 
 After `./setup.sh` runs:
 ```
 ~/.claude/skills/
 ├── grill-me/SKILL.md
-└── pre-commit-check/SKILL.md
+└── tdd/SKILL.md
 ```
 
 **Rules enforced by setup.sh:**
@@ -132,7 +132,7 @@ description: One-line summary Claude uses to decide when this skill applies. Be 
 Instructions for Claude go here as plain Markdown.
 ```
 
-Most skills here track [Matt Pocock's skills repo](https://github.com/mattpocock/skills) (last synced 2026-11-11, v1.3.2, plus backports of mattpocock/skills#1478 and #1532), with four local edits: the setup skill is de-branded to `setup-skills`, Linear is a first-class issue tracker option (`setup-skills/issue-tracker-linear.md`), upstream's `code-review` is adopted as `two-axis-review` with narrowed triggers — its upstream name shadows Claude Code's built-in `/code-review` in the CLI (see mattpocock/skills#483), and `pr` drops its diff-sketch visuals and includes Merge Danger only for one-way doors. `confirm-findings`, `pre-commit-check`, and `standup` are original to this repo. Upstream's `ask-matt` router and its `misc/` and `in-progress/` buckets are deliberately skipped; see `docs/adr/0002` for the vendoring model.
+Most skills here track [Matt Pocock's skills repo](https://github.com/mattpocock/skills) (last synced 2026-11-11, v1.3.2, plus backports of mattpocock/skills#1478 and #1532), with four local edits: the setup skill is de-branded to `setup-skills`, Linear is a first-class issue tracker option (`setup-skills/issue-tracker-linear.md`), upstream's `code-review` is adopted as `two-axis-review` with narrowed triggers — its upstream name shadows Claude Code's built-in `/code-review` in the CLI (see mattpocock/skills#483), and `pr` drops its diff-sketch visuals and includes Merge Danger only for one-way doors. `confirm-findings` and `standup` are original to this repo. Upstream's `ask-matt` router and its `misc/` and `in-progress/` buckets are deliberately skipped; see `docs/adr/0002` for the vendoring model.
 
 Skills currently in this repo:
 
@@ -157,7 +157,6 @@ Skills currently in this repo:
 - `implement-spec` — implement a whole spec in one run: implementer subagents in their own worktrees work the ready tickets, merged onto one integration branch, then `/two-axis-review`
 - `improve-codebase-architecture` — scan for deepening opportunities, present as an HTML report, grill through picks
 - `pr` — write a PR body: Summary diagram, before/after Evidence, Merge Danger for one-way doors (model-invoked)
-- `pre-commit-check` — run lint/typecheck/test/build as a pre-commit gate (auto-detects package manager)
 - `prototype` — throwaway prototype to answer a design question (single shareable HTML file or UI variants)
 - `research` — investigate a question against primary sources, capture findings as a Markdown file in the repo
 - `retro` — review a session and suggest changes to the agent's environment (checks, coding standards, CLAUDE.md)
@@ -186,7 +185,7 @@ claude/
     └── engineering/
         ├── codebase-design/  confirm-findings/  diagnosing-bugs/
         ├── domain-modeling/  grill-with-docs/  implement/  implement-spec/
-        ├── improve-codebase-architecture/  pr/  pre-commit-check/
+        ├── improve-codebase-architecture/  pr/
         ├── prototype/  research/  retro/  tdd/  to-spec/
         └── to-tickets/  triage/  two-axis-review/  wayfinder/  wizard/
 ```

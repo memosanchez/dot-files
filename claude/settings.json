@@ -120,7 +120,7 @@
     "frontend-design@claude-plugins-official": true,
     "linear@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
-    "commit-commands@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": false,
     "vercel@claude-plugins-official": false,
     "diagram-design@diagram-design": true
   },

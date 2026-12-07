@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `./setup.sh` - bring this machine in line with the repo: pull, install
   Homebrew packages, sync the sync manifest into place (overwritten files go
-  to a backup set), install mise tools, configure commit signing.
+  to a backup set), restore Rex's agent skill and hook, install mise tools,
+  configure commit signing.
   The script is the source of truth for the steps and their order.
 - `./setup.sh --restore [timestamp]` - restore a backup set (no timestamp
   lists them)

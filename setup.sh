@@ -270,6 +270,26 @@ for entry in "${sync_manifest[@]}"; do
   fi
 done
 
+# The claude sync just replaced ~/.claude/settings.json, dropping Rex's
+# SessionStart hook; `rex skill setup` puts the hook and skill back, from
+# whatever Rex version is installed. It is idempotent, so it runs every time.
+# --session-naming is explicit because, with the hook gone, setup counts as a
+# first install and defaults naming to off.
+# `rex` is on PATH via the Brewfile cask or inside a Rex pane; a DMG install
+# outside Rex only has the copy inside the app bundle.
+rex_bin="$(command -v rex || true)"
+rex_bundled="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+if [ -z "$rex_bin" ] && [ -x "$rex_bundled" ]; then
+  rex_bin="$rex_bundled"
+fi
+if [ -n "$rex_bin" ]; then
+  echo "🦖 Setting up Rex's agent skill and hook..."
+  "$rex_bin" skill setup --session-naming \
+    || echo "⚠️  rex skill setup failed. Rerun \`rex skill setup\` from a Rex pane."
+else
+  echo "⚠️  Rex not found; skipping its agent setup. Is the Brewfile installed?"
+fi
+
 # Install what the just-synced mise config lists (node, terraform, global npm
 # CLIs). A failed download is transient and leaves synced config intact, so
 # warn and keep going rather than skip the signing setup below.

@@ -98,10 +98,11 @@ fi
 # Machine-specific overrides (not tracked in dotfiles)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
-## Rex: keep the pane's own `rex` first on PATH, as Rex's docs require. Rex
-## puts REX_BIN_DIR first when it opens a pane, but the startup files above
-## push it back; this must stay last. Unset outside Rex, so a no-op there.
-## path_prepend won't do: it skips a directory already on PATH.
+# Rex: keep the pane's own `rex` first on PATH, as Rex's docs require. Rex
+# puts REX_BIN_DIR first when it opens a pane, but the startup files above
+# (~/.zshrc.local included) push it back; this must stay last. Unset outside
+# Rex, so a no-op there. path_prepend won't do: it skips a directory already
+# on PATH.
 if [ -n "${REX_BIN_DIR:-}" ]; then
   export PATH="$REX_BIN_DIR:$PATH"
 fi

@@ -274,7 +274,8 @@ done
 # SessionStart hook; `rex skill setup` puts the hook and skill back, from
 # whatever Rex version is installed. It is idempotent, so it runs every time.
 # --session-naming is explicit because, with the hook gone, setup counts as a
-# first install and defaults naming to off.
+# first install and defaults naming to off. --agent claude: without it, setup
+# also wires in any other agent it finds on the machine.
 # `rex` is on PATH via the Brewfile cask or inside a Rex pane; a DMG install
 # outside Rex only has the copy inside the app bundle.
 rex_bin="$(command -v rex || true)"
@@ -284,7 +285,7 @@ if [ -z "$rex_bin" ] && [ -x "$rex_bundled" ]; then
 fi
 if [ -n "$rex_bin" ]; then
   echo "🦖 Setting up Rex's agent skill and hook..."
-  "$rex_bin" skill setup --session-naming \
+  "$rex_bin" skill setup --agent claude --session-naming \
     || echo "⚠️  rex skill setup failed. Rerun \`rex skill setup\` from a Rex pane."
 else
   echo "⚠️  Rex not found; skipping its agent setup. Is the Brewfile installed?"

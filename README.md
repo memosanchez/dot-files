@@ -25,7 +25,8 @@ The `setup.sh` script handles the installation process:
 5. Runs `rex skill setup` to restore the Rex skill and Claude Code hook that
    the copy just overwrote. Rex itself comes from the `Brewfile` on a new Mac
    and updates itself after that. Expect a warning that
-   `~/.claude/skills/rex` is not in this repo; that is fine
+   `~/.claude/skills/rex` is not in this repo; it is an external skill, which
+   is fine
 6. Installs the tools in `mise/conf.d/dotfiles.toml` (`mise install`): node,
    terraform, and global npm CLIs. If it fails (e.g. offline), setup warns and
    carries on; rerun `mise install` later

@@ -56,7 +56,8 @@ brew "cloud-sql-proxy"
 cask "gcloud-cli", greedy: true
 
 # Rex terminal (app, `rex` CLI on PATH, completions)
-# Referenced in: setup.sh (rex skill setup)
+# Referenced in: setup.sh (rex skill setup, app-bundle fallback path),
+# shell/.zshrc (REX_BIN_DIR PATH)
 # No greedy: Rex updates itself, so brew only installs it on a new Mac. Skipped
 # where Rex.app already exists (e.g. installed from Rex's DMG), since the cask
 # would refuse to overwrite it and fail on every run.

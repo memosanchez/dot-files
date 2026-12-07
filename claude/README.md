@@ -59,7 +59,7 @@ Global user-level settings for Claude Code. Includes:
 Entries come from the `claude-plugins-official` marketplace unless noted.
 
 Enabled:
-- **context7** — fetch up-to-date library/framework documentation (OAuth: sign in once per Mac via `/mcp`)
+- **context7** — fetch up-to-date library/framework documentation (OAuth)
 - **frontend-design** — production-grade frontend component generation
 - **linear** — Linear issue tracking and project management (OAuth)
 - **playwright** — browser automation, testing, screenshots
@@ -103,16 +103,16 @@ Repo layout:
 ```
 skills/
 ├── general/
-│   └── grill-me/SKILL.md
+│   └── my-skill/SKILL.md
 └── engineering/
-    └── tdd/SKILL.md
+    └── other-skill/SKILL.md
 ```
 
 After `./setup.sh` runs:
 ```
 ~/.claude/skills/
-├── grill-me/SKILL.md
-└── tdd/SKILL.md
+├── my-skill/SKILL.md
+└── other-skill/SKILL.md
 ```
 
 **Rules enforced by setup.sh:**
@@ -179,15 +179,8 @@ claude/
 ├── settings.json     # Global user settings
 ├── commands/         # Custom slash commands (add your own)
 └── skills/           # User-authored skills, grouped by category
-    ├── general/
-    │   ├── grill-me/  grilling/  handoff/  setup-skills/  standup/
-    │   └── teach/  to-questionnaire/  wait-what/  writing-for-agents/
+    ├── general/      # see "Skills currently in this repo" above
     └── engineering/
-        ├── codebase-design/  confirm-findings/  diagnosing-bugs/
-        ├── domain-modeling/  grill-with-docs/  implement/  implement-spec/
-        ├── improve-codebase-architecture/  pr/
-        ├── prototype/  research/  retro/  tdd/  to-spec/
-        └── to-tickets/  triage/  two-axis-review/  wayfinder/  wizard/
 ```
 
 ## Usage

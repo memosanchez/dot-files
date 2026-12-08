@@ -28,5 +28,8 @@ Write each draft as a peer offering a careful read:
 - Periods, commas, question marks, quotation marks and backticks only.
 - The concrete consequence for a real user or caller, rather than the rule that names it.
 - References to the code, the PR, and public docs links only, so tickets, ADRs and `REVIEW.md` stay out of the comment.
+- What you observed, in a person's voice ("seems to", "doesn't seem to match, for example"), rather than as a probe or run report.
+- A question about the underlying gap when the only fix you have would patch a symptom.
+- How often something happens only when you have evidence for it. Otherwise ask.
 - Confidence pitched at what the user can defend. What you ran reads as fact. What you only read reads as a question.
 - A one-click `suggestion` block when the fix is a contiguous range in the diff and you have run it.

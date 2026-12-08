@@ -8,12 +8,13 @@ Save the fix list to `~/brillian/handoffs/<repo>-pr<N>-fixes.md`, or `<repo>-<br
 
 ## Delivery
 
-With `--to`, deliver one line after the user has seen the list: `Read the fix list at <path> and work through the Fix section. Check the Ask items with me first.`
+`--to <target>` is the user's ask to deliver this line: `Read the fix list at <path> and work through the Fix section. Check the Ask items with me first.`
 
-1. **Resolve the target**, first match wins: a Rex session label (`rex ls --json`), a Claude agent name (ListAgents), then a description matched against both lists. Name the session it resolved to and wait for the user's yes.
-2. **Rex session.** Find the pane running Claude, usually the active window's `focused_block_id` in `rex session inspect <session> --json`, and ask the user when unsure. Read it with `rex capture -b <block> --trim`. When it shows an idle Claude prompt, type the line with `rex send -b <block> '<line>'` and press `rex send-key -b <block> enter`. Otherwise stop and tell the user what the pane shows.
-3. **Claude agent name.** Send the same line with SendMessage.
-4. **`--to new`, or no match.** Offer to open a Rex tab in the repo with `rex run -c <repo> -- claude '<line>'`, and open it once the user confirms.
+Read the Rex session labels and the Claude agent names (ListAgents) in parallel. Resolve the target in this order: a label, then an agent name, then a description matched against both. Name the resolved session, or a new tab in the repo for `new` and no match, and deliver once the user says yes.
+
+- **Rex session.** Use the `rex` skill to find the session's focused pane and read its last 30 lines. Type the line and press Enter when it shows an idle Claude prompt. Otherwise stop and tell the user what the pane shows.
+- **Claude agent.** SendMessage.
+- **New tab.** Use the `rex` skill to open a tab in the repo running `claude '<line>'`.
 
 ## Shape
 

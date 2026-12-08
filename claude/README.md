@@ -149,7 +149,7 @@ Skills currently in this repo:
 
 **engineering/**
 - `codebase-design` — shared deep-module vocabulary and principles (with `DEEPENING.md`, `DESIGN-IT-TWICE.md`)
-- `confirm-findings` — re-verify a review's findings against actual file lines before acting on them
+- `confirm-findings` — re-grade a review's findings blind through six ordered checks, then report what to post (`--for pr`) or a fix list for the agent that wrote the code (`--for agent`) (with `COMMENT-STYLE.md`, `AGENT-HANDOFF.md`, `EXAMPLES.md`)
 - `diagnosing-bugs` — disciplined diagnosis loop: feedback loop → reproduce + minimise → hypothesise → instrument → fix
 - `domain-modeling` — build/sharpen the domain model; updates `GLOSSARY.md` and ADRs inline
 - `grill-with-docs` — grilling session that also maintains the domain docs

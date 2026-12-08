@@ -1,7 +1,7 @@
 ---
 name: confirm-findings
 description: Re-grade a prior review's findings blind, through six ordered checks, and report an action per finding, either for posting on a PR or as a fix list for the agent that wrote the code.
-argument-hint: "[--for pr|agent] [PR url or number] [agent name]"
+argument-hint: "[--for pr|agent] [PR url or number] [--to session|new, agent mode only]"
 disable-model-invocation: true
 ---
 

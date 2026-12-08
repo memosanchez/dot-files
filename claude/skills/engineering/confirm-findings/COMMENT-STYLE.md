@@ -4,7 +4,7 @@ The `--for pr` output: a report for the user to decide what to post. Outside the
 
 ## Shape
 
-1. First line: `Mode: pr`, then the PR.
+1. First line: `Mode: pr` and the PR.
 2. One table, one row per finding from every source, rejected ones included:
 
    | # | Source | Finding | Action | Evidence | Reviewer, you | Reason |
@@ -13,7 +13,7 @@ The `--for pr` output: a report for the user to decide what to post. Outside the
    - **Finding**: ten words or fewer.
    - **Action**: for a rejection, `Reject` plus its reason code. For a Skip, its tag. For a restatement, `same as #n`.
    - **Reviewer, you**: the reviewer's grade verbatim, then yours, for example `important, low`.
-   - **Reason**: one line, citing `path:line`, a commit, or a docs link.
+   - **Reason**: the evidence line.
 3. **Overall call**: approve, approve with comments, or request changes, with one line on why. Name any open spec debate in the thread here.
 4. **Comment drafts**: for the top one or two findings, ranked by action (Blocker, Post, Ask), then severity, then likelihood, then number. Ask counts only when nothing ranks higher. When no finding reaches Ask, say there is nothing to post. Every other finding stays in the table.
 5. **Suggestions**: up to about three Post (suggestion) findings, each a one-line comment plus its `suggestion` block, outside the one-or-two cap.

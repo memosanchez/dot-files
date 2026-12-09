@@ -4,7 +4,17 @@ The `--for agent` output: instructions for the agent that wrote the code.
 
 ## Handoff file
 
-Save the fix list to `~/brillian/handoffs/<repo>-pr<N>-fixes.md`, or `<repo>-<branch>-fixes.md` when there is no PR, and print it in the reply. Send it to a running agent only when the user names that agent, after the user has seen it.
+Save the fix list to `~/brillian/handoffs/<repo>-pr<N>-fixes.md`, or `<repo>-<branch>-fixes.md` when there is no PR, and print it in the reply.
+
+## Delivery
+
+`--to <target>` is the user's ask to deliver this line: `Read the fix list at <path> and work through the Fix section. Check the Ask items with me first.`
+
+Read the Rex session labels and the Claude agent names (ListAgents) in parallel. Resolve the target in this order: a label, then an agent name, then a description matched against both. Name the resolved session, or a new tab in the repo for `new` and no match, and deliver once the user says yes.
+
+- **Rex session.** Use the `rex` skill to find the session's focused pane and read its last 30 lines. Type the line and press Enter when it shows an idle Claude prompt. Otherwise stop and tell the user what the pane shows.
+- **Claude agent.** SendMessage.
+- **New tab.** Use the `rex` skill to open a tab in the repo running `claude '<line>'`.
 
 ## Shape
 

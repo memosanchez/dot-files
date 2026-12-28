@@ -3,7 +3,7 @@ name: pr
 description: "Use when writing or updating a PR's title or body."
 ---
 
-Write for a reviewer who hasn't seen the work, with no preamble. Only the Summary has a word limit. In the other sections, state each fact once and leave out what the reviewer wouldn't use. Always keep risks and known side effects. Use the terms in the repo's `GLOSSARY.md` when it has one.
+Write for a reviewer who hasn't seen the work, with no preamble. State each fact once, in the section it belongs to, and leave out only what the reviewer wouldn't use. Use the terms in the repo's `GLOSSARY.md` when it has one.
 
 Keep sentences to about 25 words, with one idea each. Call each thing by the same name throughout, and break up strings of more than three nouns. In the Test plan, give one action per step.
 

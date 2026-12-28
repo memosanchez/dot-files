@@ -14,7 +14,8 @@ A collection of shell and git configuration files to maintain a consistent devel
 
 The `setup.sh` script handles the installation process:
 
-1. Updates the repository with the latest changes
+1. Updates the repository with the latest changes. If that updates `setup.sh`
+   itself, the new version takes over from there
 2. Installs Homebrew packages from the `Brewfile`. If one fails (e.g. a
    formula Homebrew renamed), setup warns and carries on; fix the `Brewfile`
    and rerun `brew bundle --file=Brewfile` from the repo

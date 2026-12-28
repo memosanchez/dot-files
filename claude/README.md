@@ -8,14 +8,7 @@ This directory contains Claude Code configuration files that are synced to `~/.c
 ## Files
 
 ### `CLAUDE.md`
-User's private global instructions for all projects. This file provides Claude Code with:
-- Code style guidelines for multiple languages (TypeScript, JavaScript, Python, Shell)
-- Git commit message and PR formatting standards
-- Testing philosophy and best practices
-- Code review guidelines
-- Documentation standards
-- Error handling principles
-- Security best practices
+User's private global instructions for all projects: Bash path rules and working agreements.
 
 This file is copied to `~/.claude/CLAUDE.md` and applies to all Claude Code sessions.
 
@@ -132,7 +125,7 @@ description: One-line summary Claude uses to decide when this skill applies. Be 
 Instructions for Claude go here as plain Markdown.
 ```
 
-Most skills here track [Matt Pocock's skills repo](https://github.com/mattpocock/skills) (last synced 2026-11-11, v1.3.2, plus backports of mattpocock/skills#1478 and #1532), with four local edits: the setup skill is de-branded to `setup-skills`, Linear is a first-class issue tracker option (`setup-skills/issue-tracker-linear.md`), upstream's `code-review` is adopted as `two-axis-review` with narrowed triggers — its upstream name shadows Claude Code's built-in `/code-review` in the CLI (see mattpocock/skills#483), and `pr` drops its diff-sketch visuals and includes Merge Danger only for one-way doors. `confirm-findings` and `standup` are original to this repo. Upstream's `ask-matt` router and its `misc/` and `in-progress/` buckets are deliberately skipped; see `docs/adr/0002` for the vendoring model.
+Most skills here track [Matt Pocock's skills repo](https://github.com/mattpocock/skills) (last synced 2026-11-11, v1.3.2, plus backports of mattpocock/skills#1478 and #1532), with three local edits: the setup skill is de-branded to `setup-skills`, Linear is a first-class issue tracker option (`setup-skills/issue-tracker-linear.md`), and upstream's `code-review` is adopted as `two-axis-review` with narrowed triggers — its upstream name shadows Claude Code's built-in `/code-review` in the CLI (see mattpocock/skills#483). `confirm-findings`, `pr` and `standup` are original to this repo. Upstream's `ask-matt` router and its `misc/` and `in-progress/` buckets are deliberately skipped; see `docs/adr/0002` for the vendoring model.
 
 Skills currently in this repo:
 
@@ -156,7 +149,7 @@ Skills currently in this repo:
 - `implement` — implement a spec or tickets via `/tdd` at pre-agreed seams, one ticket per session
 - `implement-spec` — implement a whole spec in one run: implementer subagents in their own worktrees work the ready tickets, merged onto one integration branch, then `/two-axis-review`
 - `improve-codebase-architecture` — scan for deepening opportunities, present as an HTML report, grill through picks
-- `pr` — write a PR body: Summary diagram, before/after Evidence, Merge Danger for one-way doors (model-invoked)
+- `pr` — write a PR title and body: a prose Summary readable in 30 seconds, then only the sections the change needs (model-invoked)
 - `prototype` — throwaway prototype to answer a design question (single shareable HTML file or UI variants)
 - `research` — investigate a question against primary sources, capture findings as a Markdown file in the repo
 - `retro` — review a session and suggest changes to the agent's environment (checks, coding standards, CLAUDE.md)

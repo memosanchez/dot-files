@@ -44,8 +44,8 @@ identity in `allowed_signers` so `git verify-commit` displays it.
 A skill copied from mattpocock/skills into `claude/skills/` as editable files
 this repo owns. Local edits are expected and survive upstream syncs.
 Rename-forks that still take upstream syncs (`two-axis-review`, from
-upstream's `code-review`) are vendored too; only skills with no upstream
-counterpart (`standup`, `confirm-findings`) are simply ours.
+upstream's `code-review`) are vendored too. A skill that takes no
+upstream syncs is ours, not vendored, even under an upstream name (`pr`).
 _Avoid_: plugin skill, third-party skill
 
 **External skill**:

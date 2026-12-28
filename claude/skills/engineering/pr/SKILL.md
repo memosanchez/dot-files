@@ -1,122 +1,72 @@
 ---
 name: pr
-description: "Use when writing a PR body."
-metadata:
-  credits:
-    skill: show-me
-    author: Dex Horthy
-    organisation: Humanlayer
-    url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
+description: "Use when writing or updating a PR's title or body."
 ---
 
-Use this template for writing the PR body:
+Write for a reviewer who hasn't seen the work. Aim for 150 words or fewer, not counting headings or screenshots, with no preamble. When it runs long, drop the least useful point and keep the words that explain the others. Risks and known side effects stay in, even past 150 words. Use the terms in the repo's `GLOSSARY.md` when it has one.
 
-```markdown
-## Summary
+## Title
 
-<diagram or tree>
+Say what changes, in the repo's title style. Name each change when there are several. Ticket ids stay out of the title.
 
-## Evidence
+## Body
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+Use these sections in this order, each only when its condition holds.
 
-## Merge Danger
+### `## Summary`: always
 
-<only for a one-way door; omit the section otherwise>
+Prose only, about 100 words at most, that a person can read once in 30 seconds. Say what was wrong or missing, what this PR does about it, and how. Lead with the effect on the people who use it, or on the people who work on the code when users won't notice, in plain words.
 
-**Door:** one-way
+### `## Changes`: more than one change
 
-<optional: description>
+One bullet per change: its name in bold, then what changed and why, in a sentence or two. No file lists: the diff has them.
 
-**Blast Radius:** <one-word description>
+Add a diagram when the words alone don't show the new shape. Use one at most, the smallest that works:
 
-<optional: potential ramifications of merge>
-```
+- the order things run in: a call tree
+- UI structure: a component tree
+- how parts talk to each other: a Mermaid diagram
 
-## Sections
+### `## Before and after`: it looks different
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Screenshots side by side in a two-column table, taken at the same place and window size.
 
-### Summary
+### `## Risk`: reverting won't fully undo it, or it touches data, money or access
 
-Pick the smallest view that makes the key point clear.
+What breaks if this is wrong, who it affects, what limits that, and how to undo it. State facts the reviewer can check, and say so when you don't know how to undo it.
 
-- Show logic or an algorithm as pseudocode:
+### `## Evidence`: behavior changes, or the change relies on how a library or SDK works
 
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
+What you tried and what you saw. Show the same case before and after when you can, such as output that was wrong and is now right.
 
-- Show runtime control flow as a call tree:
+Link the library's or SDK's own docs when they back up a specific point in this PR, and say what each link shows. The repo's own docs don't count as evidence.
 
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
+Linting, type checks, builds, commit hooks and "tests pass" never count as evidence, even in a repo without CI. A new test or lint rule earns a bullet when you ran it against the old code and saw it fail.
 
-- Show UI structure as a component tree, including state and module boundaries that matter:
+### `## Known limits`: a reviewer might assume it's covered, or it has a side effect
 
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
+What this PR doesn't fix, the side effects you know of, and what you didn't check.
 
-- Show file responsibility or a broad refactor as a shallow file tree:
+### `## Test plan`: something needs checking by hand
 
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
+Only steps a person still has to perform, each with the result to expect. A check you already did by hand is evidence.
 
-- Show component interaction, control flow, or data flow with Mermaid:
+### Closing line
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
+End with `Closes <ticket id>.` when merging should close a ticket.
 
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+## Example
 
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
-
-### Evidence
-
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
-
-### Merge Danger
-
-Include this section only when the PR is a one-way door. You can walk back through two-way doors, but not one-way doors. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors. A PR that is cheap to roll back is a two-way door: leave Merge Danger out of the body entirely.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+> **Send each reminder email once**
+>
+> ## Summary
+>
+> Some customers got the same reminder two or three times. When the nightly job failed partway, its retry started again from the top of the list. The retry now checks the send log first and picks up where the last run stopped.
+>
+> ## Evidence
+>
+> - Stopped the job after 5 of 10 reminders and let it retry. Before, the first 5 customers got two emails. Now all 10 get one.
+>
+> ## Known limits
+>
+> - Reminders sent by hand from the admin page aren't in the log, so the job can still repeat those.

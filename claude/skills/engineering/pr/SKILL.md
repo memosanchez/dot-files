@@ -1,9 +1,9 @@
 ---
 name: pr
-description: "Use when writing or updating a pull request's title or body."
+description: "Use when writing or updating a PR's title or body."
 ---
 
-Write for a reviewer who hasn't seen the work. Aim for 150 words or fewer, not counting headings or screenshots, with no preamble. When it runs long, drop the least useful point and keep the words that explain the others. Use the terms in the repo's `GLOSSARY.md` when it has one.
+Write for a reviewer who hasn't seen the work. Aim for 150 words or fewer, not counting headings or screenshots, with no preamble. When it runs long, drop the least useful point and keep the words that explain the others. Risks and known side effects stay in, even past 150 words. Use the terms in the repo's `GLOSSARY.md` when it has one.
 
 ## Title
 
@@ -19,7 +19,7 @@ Prose only, about 100 words at most, that a person can read once in 30 seconds. 
 
 ### `## Changes`: more than one change
 
-One bullet per change: its name in bold, then what changed and why, in a sentence or two. The diff already lists the files.
+One bullet per change: its name in bold, then what changed and why, in a sentence or two. No file lists: the diff has them.
 
 Add a diagram when the words alone don't show the new shape. Use one at most, the smallest that works:
 
@@ -33,7 +33,7 @@ Screenshots side by side in a two-column table, taken at the same place and wind
 
 ### `## Risk`: reverting won't fully undo it, or it touches data, money or access
 
-Who or what breaks if this is wrong, what limits that, and how to undo it. State facts the reviewer can check, and say so when you don't know how to undo it.
+What breaks if this is wrong, who it affects, what limits that, and how to undo it. State facts the reviewer can check, and say so when you don't know how to undo it.
 
 ### `## Evidence`: behavior changes, or the change relies on how a library or SDK works
 
@@ -41,11 +41,11 @@ What you tried and what you saw. Show the same case before and after when you ca
 
 Link the library's or SDK's own docs when they back up a specific point in this PR, and say what each link shows. The repo's own docs don't count as evidence.
 
-Leave out everything CI and commit hooks already run: linting, type checks, builds, "tests pass". A new test or lint rule earns a bullet when you ran it against the old code and saw it fail.
+Linting, type checks, builds, commit hooks and "tests pass" never count as evidence, even in a repo without CI. A new test or lint rule earns a bullet when you ran it against the old code and saw it fail.
 
-### `## Known limits`: a reviewer might assume it's covered
+### `## Known limits`: a reviewer might assume it's covered, or it has a side effect
 
-What this PR doesn't fix, and what you didn't check.
+What this PR doesn't fix, the side effects you know of, and what you didn't check.
 
 ### `## Test plan`: something needs checking by hand
 
@@ -61,7 +61,7 @@ End with `Closes <ticket id>.` when merging should close a ticket.
 >
 > ## Summary
 >
-> Some customers got the same reminder two or three times. When the nightly job failed partway, its retry started again from the top of the list. The job now records each reminder as it goes out, so a retry picks up where the last run stopped.
+> Some customers got the same reminder two or three times. When the nightly job failed partway, its retry started again from the top of the list. The retry now checks the send log first and picks up where the last run stopped.
 >
 > ## Evidence
 >
@@ -69,4 +69,4 @@ End with `Closes <ticket id>.` when merging should close a ticket.
 >
 > ## Known limits
 >
-> - Reminders sent by hand from the admin page aren't recorded, so the job can still repeat those.
+> - Reminders sent by hand from the admin page aren't in the log, so the job can still repeat those.

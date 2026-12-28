@@ -22,4 +22,6 @@ deliberately not vendored.
 Upstream's `pr` is not vendored either (decided 2026-12-27). It opens the
 body with a diagram, and we want a prose summary a person can read in 30
 seconds, so `pr` here is our own skill under the same name. An upstream sync
-leaves it alone.
+leaves it alone. We tried this on 2026-10-06 and went back the same day to
+keep upstream's visuals, Evidence and Merge Danger guidance; this version
+keeps a shorter form of all three.

@@ -96,32 +96,31 @@
       "Bash(dd:*)",
       "Bash(mkfs:*)",
       "Bash(chmod -R 777:*)",
-      "Read(**/.env)",
-      "Read(**/.env.*)",
-      "Read(**/*.pem)",
-      "Read(**/*.key)",
-      "Read(**/secrets/**)",
-      "Read(**/credentials.json)",
-      "Read(**/.aws/**)",
-      "Read(**/.ssh/**)",
-      "Edit(**/.env)",
-      "Edit(**/.env.*)",
-      "Edit(**/*.pem)",
-      "Edit(**/*.key)",
-      "Edit(**/secrets/**)",
-      "Edit(**/credentials.json)",
-      "Edit(**/.aws/**)",
-      "Edit(**/.ssh/**)"
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)",
+      "Read(//**/secrets/**)",
+      "Read(//**/credentials.json)",
+      "Read(//**/.aws/**)",
+      "Read(//**/.ssh/**)",
+      "Edit(//**/.env)",
+      "Edit(//**/.env.*)",
+      "Edit(//**/*.pem)",
+      "Edit(//**/*.key)",
+      "Edit(//**/secrets/**)",
+      "Edit(//**/credentials.json)",
+      "Edit(//**/.aws/**)",
+      "Edit(//**/.ssh/**)"
     ]
   },
   "hooks": {
-    "PreToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME\"/.claude/hooks/block-hidden-file-searches.sh",
+            "command": "\"$HOME\"/.claude/hooks/skip-env-files-in-search.sh",
             "timeout": 10
           }
         ]

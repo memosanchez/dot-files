@@ -37,14 +37,19 @@ assert_equals "$settings_plugins" "$readme_plugins" \
   "names every enabledPlugins entry, and only those"
 
 echo "— hooks —"
-# A hook whose script is missing or not executable only shows a notice, and the
-# command it should have stopped still runs.
+# A hook whose script is missing or not executable only shows a notice, and
+# whatever it sets up is missing for the whole session.
 while IFS= read -r hook; do
   script="${hook/#\"\$HOME\"\/.claude/${script_directory}/../claude}"
-  runnable="no"
-  [ -x "$script" ] && runnable="yes"
-  assert_equals "yes" "$runnable" "can run $hook"
+  assert_equals "yes" "$([ -x "$script" ] && echo yes)" "can run $hook"
 done < <(jq -r '.hooks[][].hooks[].command' "$settings")
+
+echo "— secret files —"
+# Read(**/x) covers only the project a session starts in; Read(//**/x) covers
+# every folder on the computer.
+assert_equals "" \
+  "$(jq -r '.permissions.deny[] | select(test("^(Read|Edit)\\((?!//)"))' "$settings")" \
+  "denies Read and Edit of them in every project"
 
 echo "— status line colours —"
 statusline="$(jq -r '.statusLine.command' "$settings")"

@@ -272,17 +272,18 @@ for entry in "${sync_manifest[@]}"; do
     # skills/ needs a flattening pass (category folders stripped), so it is
     # excluded here and handled by sync_skills right after.
     sync_dir "$name/" "$destination" "$name" --exclude='skills'
+    "$script_directory/scripts/keep-machine-settings.sh" \
+      "$backup_directory/$name/settings.json" "$destination/settings.json"
     sync_skills "$name" "$destination"
   else
     sync_dir "$name/" "$destination" "$name"
   fi
 done
 
-# The claude sync just replaced ~/.claude/settings.json, dropping Rex's
-# SessionStart hook; `rex skill setup` puts the hook and skill back, from
-# whatever Rex version is installed. It is idempotent, so it runs every time.
-# --session-naming is explicit because, with the hook gone, setup counts as a
-# first install and defaults naming to off. --agent claude: without it, setup
+# `rex skill setup` installs Rex's skill and SessionStart hook, or updates them
+# to match the installed Rex. It is idempotent, so it runs every time.
+# --session-naming is explicit because a first install defaults it to off, and
+# every new machine is one. --agent claude: without it, setup
 # also wires in any other agent it finds on the machine.
 # `rex` is on PATH via the Brewfile cask or inside a Rex pane; a DMG install
 # outside Rex only has the copy inside the app bundle.

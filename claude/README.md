@@ -15,8 +15,10 @@ This file is copied to `~/.claude/CLAUDE.md` and applies to all Claude Code sess
 ### `settings.json`
 Global user-level settings for Claude Code. Includes:
 
-#### Effort Level
-`effortLevel` is set to `"xhigh"` for deepest persistent reasoning. Valid values per the docs: `"low"`, `"medium"`, `"high"`, `"xhigh"`. The session-only `/effort max` command is *not* a valid settings value — it gets silently dropped if used in JSON. See https://code.claude.com/docs/en/settings.
+#### Machine-local settings
+Claude Code saves some choices into `~/.claude/settings.json` itself: the `/model` and `/effort` picks, and what `/auto-mode-setup` records. `setup.sh` keeps any setting that only the live file has, and this file wins on every setting it contains, lists included. So deleting a setting here doesn't delete it from a machine that already has it.
+
+There is no `effortLevel` here on purpose. In user settings, Claude Code ignores that key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 and newer. Set the level with `/effort`, which saves it per model under `modelSettings`. See https://code.claude.com/docs/en/settings-reference#effortlevel.
 
 #### Auto Updates
 `autoUpdatesChannel` is set to `"latest"` to track the newest release channel. Switch to `"stable"` (~1 week behind) if surprise regressions become a problem. There is no documented `autoUpdates: false` toggle — `autoUpdatesChannel` is the only update control.

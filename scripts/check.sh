@@ -10,10 +10,10 @@ pass() { echo "✅ $1"; }
 fail() { echo "❌ $1"; failed=$((failed + 1)); }
 indent() { sed 's/^/   /'; }
 
-shellcheck_label="shellcheck (setup.sh, scripts/, tests/, claude/hooks/)"
+shellcheck_label="shellcheck (setup.sh, scripts/, tests/)"
 if ! command -v shellcheck >/dev/null 2>&1; then
   fail "shellcheck not installed. Run: brew bundle --file=$repo/Brewfile"
-elif shellcheck_output="$(shellcheck "$repo/setup.sh" "$repo"/scripts/*.sh "$repo"/tests/*.sh "$repo"/claude/hooks/*.sh 2>&1)"; then
+elif shellcheck_output="$(shellcheck "$repo/setup.sh" "$repo"/scripts/*.sh "$repo"/tests/*.sh 2>&1)"; then
   pass "$shellcheck_label"
 else
   fail "$shellcheck_label"

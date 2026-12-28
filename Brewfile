@@ -29,7 +29,7 @@ brew "zsh-syntax-highlighting"
 brew "jq"
 
 # Fast regex-based code search tool
-# Referenced in: claude/hooks/skip-env-files-in-search.sh, tests/skip-env-files-in-search-test.sh
+# Referenced in: claude/hooks/skip-env-files.ripgreprc, tests/skip-env-files-test.sh
 brew "ripgrep"
 
 # Shell script linter; unpinned so a new release's checks surface new bugs

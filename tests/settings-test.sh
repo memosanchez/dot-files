@@ -36,14 +36,6 @@ readme_plugins="$(sed -n '/^#### Plugins/,/^#### /p' "$readme" \
 assert_equals "$settings_plugins" "$readme_plugins" \
   "names every enabledPlugins entry, and only those"
 
-echo "— hooks —"
-# A hook whose script is missing or not executable only shows a notice, and
-# whatever it sets up is missing for the whole session.
-while IFS= read -r hook; do
-  script="${hook/#\"\$HOME\"\/.claude/${script_directory}/../claude}"
-  assert_equals "yes" "$([ -x "$script" ] && echo yes)" "can run $hook"
-done < <(jq -r '.hooks[][].hooks[].command' "$settings")
-
 echo "— secret files —"
 # Read(**/x) covers only the project a session starts in; Read(//**/x) covers
 # every folder on the computer.

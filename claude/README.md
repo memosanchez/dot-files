@@ -51,11 +51,11 @@ There is no `effortLevel` here on purpose. In user settings, Claude Code ignores
   - Opening or editing sensitive files (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`) in any project. `//**/` covers the whole computer; `**/` would cover only the project the session starts in
 
 #### Hooks
-`hooks/skip-env-files-in-search.sh` runs when a session starts. It makes Claude's `grep` and `rg` skip files whose names start with `.env`, except `.env.example` and other `.env.ex*` names, in the main session and in subagents. The `Read` deny rules don't stop a search over the folder that holds a `.env` file, and Claude Code's own `grep` includes hidden files.
+`hooks/skip-env-files.zsh` makes Claude's `grep` and `rg` skip files whose names start with `.env`, except `.env.example` and other `.env.ex*` names. A `SessionStart` hook adds its lines to every session, subagents included. Without them, a search over a folder that holds a `.env` file prints its lines, because the `Read` deny rules don't stop that.
 
-Claude isn't told that anything was skipped. `.env` files are still searched by a `grep` that another command starts (`find -exec`, `xargs`, `timeout`, `bash -c`), by `egrep` and `fgrep`, by `rg -g` with a pattern that matches them, such as `'*'`, and by a script that opens the file itself.
+Claude isn't told that anything was skipped. `.env` files are still searched by `command grep`, by a `grep` that another command starts (`find -exec`, `xargs`, `timeout`, `bash -c`), by `rg -g` with a pattern that matches them, such as `'*'`, and by a script that opens the file itself.
 
-The hook saves its lines to [`CLAUDE_ENV_FILE`](https://code.claude.com/docs/en/hooks#persist-environment-variables). Claude Code's own `grep` is a shell function that its docs don't describe. If an update removes or replaces it, the hook leaves `grep` alone, so that half stops working without a warning.
+The hook saves the lines to [`CLAUDE_ENV_FILE`](https://code.claude.com/docs/en/hooks#persist-environment-variables). They adjust the [`ugrep` that Claude's shell runs as `grep`](https://code.claude.com/docs/en/tools-reference#glob-tool-behavior). If an update switches to another tool, they leave `grep` alone, so that half stops working without a warning.
 
 #### Plugins
 Entries come from the `claude-plugins-official` marketplace unless noted.
@@ -180,7 +180,7 @@ claude/
 ├── CLAUDE.md         # Global instructions for Claude Code
 ├── settings.json     # Global user settings
 ├── commands/         # Custom slash commands (add your own)
-├── hooks/            # Scripts that settings.json runs on Claude Code events
+├── hooks/            # Files used by the hooks in settings.json
 └── skills/           # User-authored skills, grouped by category
     ├── general/      # see "Skills currently in this repo" above
     └── engineering/

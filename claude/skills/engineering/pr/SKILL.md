@@ -5,6 +5,8 @@ description: "Use when writing or updating a PR's title or body."
 
 Write for a reviewer who hasn't seen the work. Aim for 150 words or fewer, not counting headings or screenshots, with no preamble. When it runs long, drop the least useful point and keep the words that explain the others. Risks and known side effects stay in, even past 150 words. Use the terms in the repo's `GLOSSARY.md` when it has one.
 
+Keep sentences to about 25 words, with one idea each. Call each thing by the same name throughout, and break up strings of more than three nouns. In the Test plan, give one action per step.
+
 ## Title
 
 Say what changes, in the repo's title style. Name each change when there are several. Ticket ids stay out of the title.

@@ -4,6 +4,6 @@ Bash already runs in the session working directory: pass every file and director
 
 ## Working agreements
 
-- After a grill, "agree" settles the plan but starts nothing, tickets and replies included. Post the whole plan, end with "Type `/implement` to start", and wait for it.
+- After a grill, "agree" settles the plan but starts nothing, tickets and replies included. Post the whole plan, end with "Type `/implement` to start", and wait for it. A grill inside another skill, such as `/triage` or `/wayfinder`, continues with that skill's own steps.
 - When I ask for fixes on my open PR (`/simplify`, review findings, a bot's comment), commit and push them once the checks pass. Then say CI is running again and to wait before merging. If pushing would go against something we agreed, ask first and name the conflict.
 - Before you recommend how to use a library, framework or UI component, check its docs for the version we use. Link the page, and say when the docs recommend something different from what we do, or don't cover it.

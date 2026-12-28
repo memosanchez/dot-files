@@ -11,7 +11,7 @@ Say what changes, in the repo's title style. Name each change when there are sev
 
 ## Body
 
-Use these sections in this order. Include a section only when its condition holds; a small PR is often just a Summary and Evidence.
+Use these sections in this order, each only when its condition holds.
 
 ### `## Summary`: always
 

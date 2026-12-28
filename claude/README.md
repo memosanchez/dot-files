@@ -8,9 +8,7 @@ This directory contains Claude Code configuration files that are synced to `~/.c
 ## Files
 
 ### `CLAUDE.md`
-User's private global instructions for all projects. This file provides Claude Code with:
-- Bash path rules that keep shell commands from prompting for approval
-- Working agreements: `/implement` is what starts work after a grill, fixes on an open PR get pushed, and library recommendations come with a docs link
+User's private global instructions for all projects: Bash path rules and working agreements.
 
 This file is copied to `~/.claude/CLAUDE.md` and applies to all Claude Code sessions.
 
@@ -127,7 +125,7 @@ description: One-line summary Claude uses to decide when this skill applies. Be 
 Instructions for Claude go here as plain Markdown.
 ```
 
-Most skills here track [Matt Pocock's skills repo](https://github.com/mattpocock/skills) (last synced 2026-11-11, v1.3.2, plus backports of mattpocock/skills#1478 and #1532), with three local edits: the setup skill is de-branded to `setup-skills`, Linear is a first-class issue tracker option (`setup-skills/issue-tracker-linear.md`), and upstream's `code-review` is adopted as `two-axis-review` with narrowed triggers — its upstream name shadows Claude Code's built-in `/code-review` in the CLI (see mattpocock/skills#483). `confirm-findings`, `pr` and `standup` are original to this repo; `pr` replaces upstream's skill of the same name. Upstream's `ask-matt` router and its `misc/` and `in-progress/` buckets are deliberately skipped; see `docs/adr/0002` for the vendoring model.
+Most skills here track [Matt Pocock's skills repo](https://github.com/mattpocock/skills) (last synced 2026-11-11, v1.3.2, plus backports of mattpocock/skills#1478 and #1532), with three local edits: the setup skill is de-branded to `setup-skills`, Linear is a first-class issue tracker option (`setup-skills/issue-tracker-linear.md`), and upstream's `code-review` is adopted as `two-axis-review` with narrowed triggers — its upstream name shadows Claude Code's built-in `/code-review` in the CLI (see mattpocock/skills#483). `confirm-findings`, `pr` and `standup` are original to this repo. Upstream's `ask-matt` router and its `misc/` and `in-progress/` buckets are deliberately skipped; see `docs/adr/0002` for the vendoring model.
 
 Skills currently in this repo:
 

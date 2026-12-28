@@ -46,10 +46,10 @@ never include anything outside the work org.
      `gh pr view <N> --repo <ORG>/<repo> --json commits,comments,reviews`.
      If the user pushed commits or replied on the target day, add a first
      section bullet about addressing feedback, e.g.
-     `* Addressed review feedback on the financial performance step move :github-pr:[#254](<pr-url>)`
+     `* Addressed review feedback on the financial performance step move :github-pr:[web#254](<pr-url>)`
    - **Opened earlier, no activity from anyone on the target day**
      (`updatedAt` before the target day): it is stuck waiting on review.
-     Add a Blockers entry: `* Approval on :github-pr:[#<number>](<pr-url>)`
+     Add a Blockers entry: `* Approval on :github-pr:[<repo>#<number>](<pr-url>)`
 
 5. **Write the first section.** One bullet per merged or active PR from
    steps 3 and 4, based on the PR title and description. Start each with a
@@ -60,7 +60,7 @@ never include anything outside the work org.
    "when", "so") even when that runs a word or two over. Add a brief why only
    when it fits. Do not restate the PR title verbatim or pad with context the
    reader does not need. End each bullet with the PR link in this exact form:
-   `:github-pr:[#<number>](<pr-url>)`.
+   `:github-pr:[<repo>#<number>](<pr-url>)`.
 
 6. **Write the Today section.**
    - If any of the user's PRs in the message are still open, start with
@@ -96,6 +96,8 @@ never include anything outside the work org.
   each, roughly 12 words. Plain everyday words, no semicolons, no em dashes.
 - Linear tickets are always links, with the URL Linear gives for the issue:
   `[ENG-424](https://linear.app/acme/issue/ENG-424)`.
+- Every PR link names its repo, without the org: `web#243`, never just
+  `#243`.
 - `:github-pr:` and `:crossed_fingers:` are Slack emoji codes; keep them as
   literal text.
 
@@ -103,9 +105,9 @@ never include anything outside the work org.
 
 ```
 Yesterday:
-* Required bank data, not just a connection, for the Financials step :github-pr:[#243](https://github.com/acme/web/pull/243)
-* Added an onboarding error boundary for faster step recovery :github-pr:[#244](https://github.com/acme/web/pull/244)
-* Addressed review feedback on the Save & Continue fix :github-pr:[#245](https://github.com/acme/web/pull/245)
+* Required bank data, not just a connection, for the Financials step :github-pr:[web#243](https://github.com/acme/web/pull/243)
+* Added an onboarding error boundary for faster step recovery :github-pr:[web#244](https://github.com/acme/web/pull/244)
+* Addressed review feedback on the Save & Continue fix :github-pr:[web#245](https://github.com/acme/web/pull/245)
 
 Today:
 * Merge these in :crossed_fingers:
@@ -114,5 +116,5 @@ Today:
 * Pull from Backlog
 
 Blockers:
-* Approval on :github-pr:[#240](https://github.com/acme/web/pull/240)
+* Approval on :github-pr:[web#240](https://github.com/acme/web/pull/240)
 ```

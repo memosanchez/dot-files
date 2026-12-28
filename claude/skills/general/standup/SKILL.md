@@ -63,18 +63,17 @@ never include anything outside the work org.
    `:github-pr:[<repo>#<number>](<pr-url>)`.
 
 6. **Write the Today section.**
-   - If any of the user's PRs in the message are still open, start with
+   - If any PR in the first section is still open, start with
      `* Merge these in :crossed_fingers:`. Under it, add one sub-bullet per
-     open PR that has a matching Linear ticket, as a link plus a short
-     phrase: `    * [ENG-475](https://linear.app/acme/issue/ENG-475) always-clickable Save button`.
-     Match PRs to tickets by the issue identifier in the PR branch name
-     (`gh pr view <N> --repo <ORG>/<repo> --json headRefName`). A PR
-     with no ticket in its branch name gets no sub-bullet.
-   - The user's other started Linear issues (use the Linear tools, filtered
-     to assignee = user, state started) that have no matching open PR each
-     get their own top-level bullet: ticket link plus its title or a short
-     phrase. Linear state can be stale, so first check whether the ticket's
-     branch already merged
+     open PR, as a short phrase plus the PR link:
+     `    * Always-clickable Save button :github-pr:[web#254](<pr-url>)`.
+     A PR listed under Blockers stays only there.
+   - The user's started Linear issues (use the Linear tools, filtered to
+     assignee = user, state started) that have no open PR each get their own
+     top-level bullet: ticket link plus its title or a short phrase. Match
+     issues to PRs by the issue identifier in the PR branch name
+     (`gh pr view <N> --repo <ORG>/<repo> --json headRefName`). Linear state
+     can be stale, so first check whether the ticket's branch already merged
      (`gh pr list --repo <ORG>/<repo> --state merged --head <gitBranchName>`).
      If it did, leave the ticket out and tell the user, outside the standup
      message, that it looks shipped and probably needs closing.
@@ -111,7 +110,7 @@ Yesterday:
 
 Today:
 * Merge these in :crossed_fingers:
-    * [ENG-441](https://linear.app/acme/issue/ENG-441) bank data required for the Financials step
+    * Bank data required for the Financials step :github-pr:[web#243](https://github.com/acme/web/pull/243)
 * [ENG-460](https://linear.app/acme/issue/ENG-460) Add welcome screen to onboarding flow
 * Pull from Backlog
 

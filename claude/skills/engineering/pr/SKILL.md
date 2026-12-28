@@ -3,7 +3,7 @@ name: pr
 description: "Use when writing or updating a PR's title or body."
 ---
 
-Write for a reviewer who hasn't seen the work. Aim for 150 words or fewer, not counting headings or screenshots, with no preamble. When it runs long, drop the least useful point and keep the words that explain the others. Risks and known side effects stay in, even past 150 words. Use the terms in the repo's `GLOSSARY.md` when it has one.
+Write for a reviewer who hasn't seen the work, with no preamble. State each fact once, in the section it belongs to, and leave out only what the reviewer wouldn't use. Use the terms in the repo's `GLOSSARY.md` when it has one.
 
 Keep sentences to about 25 words, with one idea each. Call each thing by the same name throughout, and break up strings of more than three nouns. In the Test plan, give one action per step.
 
@@ -17,11 +17,11 @@ Use these sections in this order, each only when its condition holds.
 
 ### `## Summary`: always
 
-Prose only, about 100 words at most, that a person can read once in 30 seconds. Say what was wrong or missing, what this PR does about it, and how. Lead with the effect on the people who use it, or on the people who work on the code when users won't notice, in plain words.
+Prose only, about 100 words at most, that a person can read once in 30 seconds. Say what was wrong or missing, then what's different now, in plain words. Lead with the effect on the people who use it, or on the people who work on the code when users won't notice. How the change works goes in Changes.
 
-### `## Changes`: more than one change
+### `## Changes`: more than one change, or a reviewer needs to know how it works
 
-One bullet per change: its name in bold, then what changed and why, in a sentence or two. No file lists: the diff has them.
+One bullet per change: its name in bold, then what changed, how it works and why, in a sentence or two. No file lists: the diff has them.
 
 Add a diagram when the words alone don't show the new shape. Use one at most, the smallest that works:
 
@@ -63,7 +63,11 @@ End with `Closes <ticket id>.` when merging should close a ticket.
 >
 > ## Summary
 >
-> Some customers got the same reminder two or three times. When the nightly job failed partway, its retry started again from the top of the list. The retry now checks the send log first and picks up where the last run stopped.
+> Some customers got the same reminder two or three times. It happened when the nightly job failed partway and started again from the top of the list. A retry now emails only the customers who haven't had theirs.
+>
+> ## Changes
+>
+> - **Retry:** checks the send log first and picks up where the last run stopped.
 >
 > ## Evidence
 >

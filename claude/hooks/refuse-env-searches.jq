@@ -1,23 +1,23 @@
 # Refuse Bash searches that can print secrets from a .env file. The Read deny
 # rules in settings.json don't stop a search of the folder that holds one.
 
+def quoted: "\"(?:\\\\.|[^\"\\\\])*\"|'[^']*'";
+
 def reads_hidden_files:
-  if .[0] == "rg" then any(.[]; test("^(--hidden|-\\w*uu)"))
-  else any(.[]; test("^-(\\w*[rR]|-recursive)")) end;
+  test(if startswith("rg") then "\\s(--hidden|-\\w*uu)" else "\\s-(\\w*[rR]|-recursive)" end);
 
 def leaves_env_files_out:
-  any(.[]; test("^--exclude=\\.env\\*|!\\.env\\*"))
-  or (index("--exclude=.env") and index("--exclude=.env.*"))
-  or (map(select(startswith("--include="))) | length > 0 and all(.[]; test("=\\*\\.(?!env|local)[\\w{]")));
+  test("(\\s--exclude=|!)\\.env\\*")
+  or (test("\\s--exclude=\\.env(\\s|$)") and test("\\s--exclude=\\.env\\.\\*"))
+  or ([scan("\\s--include=\\S*")] | length > 0 and all(test("=(\\w|\\*\\.(?!env|local)[\\w{])")));
 
-# Split the command into its searches, and each search into words without quotes
-[ .tool_input.command // "" | gsub("\\\\\n"; " ")
-  | scan("\\b(?:[ef]?grep|rg)\\b(?:[^|;&)\n\"']|\"(?:\\\\.|[^\"\\\\])*\"|'[^']*')*")
-  | gsub("(?<quoted>\"(\\\\.|[^\"\\\\])*\"|'[^']*')"; .quoted[1:-1] | gsub("\\s"; "_"))
-  | [splits("\\s+")]
-  | select(reads_hidden_files and (leaves_env_files_out | not))
-]
-| select(length > 0)
+# Take each search out of the command, and join its quoted text into single words
+select(any(
+  .tool_input.command | gsub("\\\\\n"; " ")
+  | scan("\\b(?:[ef]?grep|rg)\\s(?:[^|;&)\n\"']|\(quoted))*")
+  | gsub("(?<text>\(quoted))"; .text[1:-1] | gsub("\\s"; "~"));
+  reads_hidden_files and (leaves_env_files_out | not)
+))
 | {hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "deny",

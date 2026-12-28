@@ -54,7 +54,7 @@ There is no `effortLevel` here on purpose. In user settings, Claude Code ignores
 `hooks/refuse-env-searches.jq` refuses a Bash search that can print lines from a `.env` file, and tells Claude how to search without them. The `Read` deny rules [don't stop a search of the folder that holds one](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover). It runs before every Bash command, in subagents too.
 
 - **Refused:** `grep -r`, `rg --hidden` and `rg -uu`.
-- **Allowed:** the same searches when they leave `.env` files out (`--exclude='.env*'`) or only read other file types (`--include='*.ts'`), and plain `rg`, which skips hidden files.
+- **Allowed:** the same searches when they leave `.env` files out (`--exclude='.env*'`), `grep` limited to other files (`--include='*.ts'`), and plain `rg`, which skips hidden files.
 - **Not caught:** a search that doesn't use those flags, such as `find -exec grep`, `xargs grep` or `rg -g '*'`, and a script that opens the file itself.
 
 #### Plugins

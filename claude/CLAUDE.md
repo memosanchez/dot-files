@@ -1,6 +1,6 @@
 ## Bash paths
 
-Bash already runs in the session working directory: pass every file and directory argument as an absolute path instead of prefixing a `cd`. Outside auto mode, a relative path after a `cd` prompts for approval. Search subtrees such as `apps`, `packages`, or `.github`, never the repo root: the Read deny rules in settings.json stop Read and `cat` on a `.env` file, but a recursive grep over the directory that holds it still prints matching lines from it. Explore and Plan subagents never load this file, so restate both rules in the prompt of any subagent that will run shell searches.
+Bash already runs in the session working directory: pass every file and directory argument as an absolute path instead of prefixing a `cd`. Outside auto mode, a relative path after a `cd` prompts for approval. Explore and Plan subagents never load this file, so restate this rule in the prompt of any subagent that will run shell commands.
 
 ## Working agreements
 

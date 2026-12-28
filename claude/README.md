@@ -48,7 +48,14 @@ There is no `effortLevel` here on purpose. In user settings, Claude Code ignores
   - Force git operations (`push --force`, `reset --hard`)
   - Destructive git operations (`checkout --`, `clean`)
   - Dangerous permission changes (`chmod -R 777`)
-  - Sensitive file reads (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`)
+  - Opening or editing sensitive files (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`) in any project. `//**/` covers the whole computer; `**/` would cover only the project the session starts in
+
+#### Hooks
+`hooks/refuse-env-searches.jq` refuses a Bash search that can print lines from a `.env` file, and tells Claude how to search without them. The `Read` deny rules [don't stop a search of the folder that holds one](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover). It runs before every Bash command, in subagents too.
+
+- **Refused:** `grep -r`, `rg --hidden` and `rg -uu`.
+- **Allowed:** the same searches when they leave `.env` files out (`--exclude='.env*'`), `grep` limited to other files (`--include='*.ts'`), and plain `rg`, which skips hidden files.
+- **Not caught:** a search that doesn't use those flags, such as `find -exec grep`, `xargs grep` or `rg -g '*'`, and a script that opens the file itself.
 
 #### Plugins
 Entries come from the `claude-plugins-official` marketplace unless noted.
@@ -173,6 +180,7 @@ claude/
 ├── CLAUDE.md         # Global instructions for Claude Code
 ├── settings.json     # Global user settings
 ├── commands/         # Custom slash commands (add your own)
+├── hooks/            # Files used by the hooks in settings.json
 └── skills/           # User-authored skills, grouped by category
     ├── general/      # see "Skills currently in this repo" above
     └── engineering/

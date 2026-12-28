@@ -96,22 +96,35 @@
       "Bash(dd:*)",
       "Bash(mkfs:*)",
       "Bash(chmod -R 777:*)",
-      "Read(**/.env)",
-      "Read(**/.env.*)",
-      "Read(**/*.pem)",
-      "Read(**/*.key)",
-      "Read(**/secrets/**)",
-      "Read(**/credentials.json)",
-      "Read(**/.aws/**)",
-      "Read(**/.ssh/**)",
-      "Edit(**/.env)",
-      "Edit(**/.env.*)",
-      "Edit(**/*.pem)",
-      "Edit(**/*.key)",
-      "Edit(**/secrets/**)",
-      "Edit(**/credentials.json)",
-      "Edit(**/.aws/**)",
-      "Edit(**/.ssh/**)"
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)",
+      "Read(//**/secrets/**)",
+      "Read(//**/credentials.json)",
+      "Read(//**/.aws/**)",
+      "Read(//**/.ssh/**)",
+      "Edit(//**/.env)",
+      "Edit(//**/.env.*)",
+      "Edit(//**/*.pem)",
+      "Edit(//**/*.key)",
+      "Edit(//**/secrets/**)",
+      "Edit(//**/credentials.json)",
+      "Edit(//**/.aws/**)",
+      "Edit(//**/.ssh/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -cf ~/.claude/hooks/refuse-env-searches.jq"
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {

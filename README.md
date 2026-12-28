@@ -60,7 +60,7 @@ of any backup set, so a restore does not remove them.
 - `claude/` - Claude Code configuration files
 - `mise/` - Global mise config (tool versions, `.terraform-version` support)
 - `scripts/` - Helper scripts called by `setup.sh`, plus `check.sh`
-- `tests/` - Tests for the helper scripts, the `git gone` alias, and `claude/settings.json`
+- `tests/` - Tests for the helper scripts, the Claude hook, the `git gone` alias, and `claude/settings.json`
 - `docs/adr/` - Architecture decision records
 - `GLOSSARY.md` - Domain glossary for this repo
 - `CODING_STANDARDS.md` - Rules changes are reviewed against

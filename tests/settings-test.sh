@@ -36,6 +36,13 @@ readme_plugins="$(sed -n '/^#### Plugins/,/^#### /p' "$readme" \
 assert_equals "$settings_plugins" "$readme_plugins" \
   "names every enabledPlugins entry, and only those"
 
+echo "— secret files —"
+# Read(**/x) covers only the project a session starts in; Read(//**/x) covers
+# every folder on the computer.
+assert_equals "" \
+  "$(jq -r '.permissions.deny[] | select(test("^(Read|Edit)\\((?!//)"))' "$settings")" \
+  "denies Read and Edit of them in every project"
+
 echo "— status line colours —"
 statusline="$(jq -r '.statusLine.command' "$settings")"
 

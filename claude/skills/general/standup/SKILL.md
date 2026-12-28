@@ -10,9 +10,16 @@ never include anything outside the work org.
 
 ## Workflow
 
-1. **Find the work org.** The GitHub owner of the current repo:
-   `gh repo view --json owner,isInOrganization`. Outside a repo, or when
-   `isInOrganization` is false, ask the user which org to cover.
+1. **Find the work org.** In a repo, it's the GitHub owner:
+   `gh repo view --json owner,isInOrganization`. In a folder that holds
+   repos, it's the owner in their remotes:
+
+   ```bash
+   find . -maxdepth 3 -name .git -prune -execdir git remote get-url origin \; 2>/dev/null | sort -u
+   ```
+
+   Ask the user which org to cover when neither gives exactly one org, or
+   `isInOrganization` is false.
 
 2. **Find the target day.** The previous working day, based on today's date
    from the environment context. On Monday the target day is Friday (include

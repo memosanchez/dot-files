@@ -52,10 +52,13 @@ never include anything outside the work org.
      Add a Blockers entry: `* Approval on :github-pr:[#<number>](<pr-url>)`
 
 5. **Write the first section.** One bullet per merged or active PR from
-   steps 3 and 4. Keep each bullet short: a phrase of roughly 12 words or
-   fewer that leads with what changed, based on the PR title and description.
-   Add a brief why only when it fits inside that same short phrase, otherwise
-   leave it out. Do not restate the PR title verbatim or pad with context the
+   steps 3 and 4, based on the PR title and description. Start each with a
+   past-tense verb for what the user did ("Fixed", "Added", "Removed"), the
+   way they would say it out loud to a teammate. Name the thing a teammate
+   would recognize, such as the screen or feature, not the internal part that
+   changed. Keep it to roughly 12 words, but keep the small words ("the",
+   "when", "so") even when that runs a word or two over. Add a brief why only
+   when it fits. Do not restate the PR title verbatim or pad with context the
    reader does not need. End each bullet with the PR link in this exact form:
    `:github-pr:[#<number>](<pr-url>)`.
 
@@ -90,8 +93,7 @@ never include anything outside the work org.
   Use `Previously:` instead of `Yesterday:` when the covered day is not
   literally yesterday (e.g. a Monday standup covering Friday).
 - Bullets use `* `. Sub-bullets are indented four spaces. One short phrase
-  each, roughly 12 words or fewer. Lead with the change. Plain everyday
-  words, no semicolons, no em dashes.
+  each, roughly 12 words. Plain everyday words, no semicolons, no em dashes.
 - Linear tickets are always links, with the URL Linear gives for the issue:
   `[ENG-424](https://linear.app/acme/issue/ENG-424)`.
 - `:github-pr:` and `:crossed_fingers:` are Slack emoji codes; keep them as

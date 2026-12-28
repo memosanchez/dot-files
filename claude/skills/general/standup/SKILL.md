@@ -35,21 +35,27 @@ never include anything outside the work org.
 
    # All of the user's open PRs
    gh search prs --author=@me --owner=<ORG> --state=open \
-     --json number,title,url,repository,createdAt,updatedAt
+     --json number,title,url,repository,isDraft,createdAt,updatedAt
    ```
 
-4. **Sort each open PR into a bucket:**
-   - **Opened on the target day**: goes in the first section as a bullet
-     describing the work.
-   - **Opened earlier, with activity on the target day** (`updatedAt` on or
-     after the target day): check what happened with
-     `gh pr view <N> --repo <ORG>/<repo> --json commits,comments,reviews`.
-     If the user pushed commits or replied on the target day, add a first
-     section bullet about addressing feedback, e.g.
+4. **Place each open PR.** Read what happened on it:
+   `gh pr view <N> --repo <ORG>/<repo> --json commits,comments,reviews,headRefName`.
+
+   It gets a first section bullet when the user worked on it on the target
+   day:
+   - **Opened that day**: describe the work.
+   - **Opened earlier, and the user pushed commits or replied that day**: say
+     they addressed feedback, e.g.
      `* Addressed review feedback on the financial performance step move :github-pr:[web#254](<pr-url>)`
-   - **Opened earlier, no activity from anyone on the target day**
-     (`updatedAt` before the target day): it is stuck waiting on review.
-     Add a Blockers entry: `* Approval on :github-pr:[<repo>#<number>](<pr-url>)`
+
+   Then give it one place in the later sections, the first that fits:
+   - **Draft** (`isDraft`): none.
+   - **A teammate's latest review is `APPROVED`**: "Merge these in". Bots
+     don't count as teammates, here or below.
+   - **A teammate's review or comment is newer than the user's last push or
+     reply**: "Address review on".
+   - **In the first section**: "Merge these in".
+   - **Anything else** is waiting on review: Blockers.
 
 5. **Write the first section.** One bullet per merged or active PR from
    steps 3 and 4, based on the PR title and description. Start each with a
@@ -63,24 +69,28 @@ never include anything outside the work org.
    `:github-pr:[<repo>#<number>](<pr-url>)`.
 
 6. **Write the Today section.**
-   - If any PR in the first section is still open, start with
+   - If step 4 put any PR under "Merge these in", start with
      `* Merge these in :crossed_fingers:`. Under it, add one sub-bullet per
-     open PR, as a short phrase plus the PR link:
+     PR, as a short phrase plus the PR link:
      `    * Always-clickable Save button :github-pr:[web#254](<pr-url>)`.
-     A PR listed under Blockers stays only there.
+   - Each PR step 4 put under "Address review on" gets its own bullet, with a
+     few words that say what the PR is:
+     `* Address review on the comps table sort :github-pr:[web#254](<pr-url>)`.
    - The user's started Linear issues (use the Linear tools, filtered to
      assignee = user, state started) that have no open PR each get their own
      top-level bullet: ticket link plus its title or a short phrase. Match
      issues to PRs by the issue identifier in the PR branch name
-     (`gh pr view <N> --repo <ORG>/<repo> --json headRefName`). Linear state
-     can be stale, so first check whether the ticket's branch already merged
+     (`headRefName`). Linear state can be stale, so first check whether the
+     ticket's branch already merged
      (`gh pr list --repo <ORG>/<repo> --state merged --head <gitBranchName>`).
      If it did, leave the ticket out and tell the user, outside the standup
      message, that it looks shipped and probably needs closing.
    - Always end with `* Pull from Backlog`.
 
-7. **Write the Blockers section.** Stale PRs from step 4 appear as
-   `Approval on` entries. Add anything the user explicitly mentions, e.g.
+7. **Write the Blockers section.** Each PR step 4 put here gets an
+   `Approval on` bullet, with a few words that say what the PR is:
+   `* Approval on the staging password rotation :github-pr:[web#254](<pr-url>)`.
+   Add anything the user explicitly mentions, e.g.
    `Alignment on ENG-460 (Welcome screen)`. If there is nothing, write `None`.
 
 8. **Output** the finished message in a fenced code block so it can be
@@ -115,5 +125,5 @@ Today:
 * Pull from Backlog
 
 Blockers:
-* Approval on :github-pr:[web#240](https://github.com/acme/web/pull/240)
+* Approval on the welcome email copy :github-pr:[web#240](https://github.com/acme/web/pull/240)
 ```

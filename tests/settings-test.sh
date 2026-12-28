@@ -36,6 +36,16 @@ readme_plugins="$(sed -n '/^#### Plugins/,/^#### /p' "$readme" \
 assert_equals "$settings_plugins" "$readme_plugins" \
   "names every enabledPlugins entry, and only those"
 
+echo "— hooks —"
+# A hook whose script is missing or not executable only shows a notice, and the
+# command it should have stopped still runs.
+while IFS= read -r hook; do
+  script="${hook/#\"\$HOME\"\/.claude/${script_directory}/../claude}"
+  runnable="no"
+  [ -x "$script" ] && runnable="yes"
+  assert_equals "yes" "$runnable" "can run $hook"
+done < <(jq -r '.hooks[][].hooks[].command' "$settings")
+
 echo "— status line colours —"
 statusline="$(jq -r '.statusLine.command' "$settings")"
 

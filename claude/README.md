@@ -50,6 +50,13 @@ There is no `effortLevel` here on purpose. In user settings, Claude Code ignores
   - Dangerous permission changes (`chmod -R 777`)
   - Sensitive file reads (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`)
 
+#### Hooks
+`hooks/block-hidden-file-searches.sh` runs before every Bash call, in the main session and in subagents. It refuses `grep -r`, and `rg` when it's told to include hidden files, then tells Claude to use plain `rg`. The `Read` deny rules don't stop those searches, so one over a folder that holds a `.env` file prints its lines.
+
+It catches the ordinary ways to write such a search, not every way to read a secret. A script that opens `.env` still gets through, and so does `rg` when it's given the file's path. See https://code.claude.com/docs/en/hooks#pretooluse.
+
+Rex adds its own `SessionStart` hook to the live file, and `setup.sh` keeps it.
+
 #### Plugins
 Entries come from the `claude-plugins-official` marketplace unless noted.
 
@@ -173,6 +180,7 @@ claude/
 ├── CLAUDE.md         # Global instructions for Claude Code
 ├── settings.json     # Global user settings
 ├── commands/         # Custom slash commands (add your own)
+├── hooks/            # Scripts that settings.json runs on Claude Code events
 └── skills/           # User-authored skills, grouped by category
     ├── general/      # see "Skills currently in this repo" above
     └── engineering/

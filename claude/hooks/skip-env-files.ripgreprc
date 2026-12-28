@@ -1,8 +1,0 @@
-# Skips every name that starts with .env, except .env.ex*. A plain
-# --glob=.env.example would limit rg to that file. Keep these the same as the
-# --exclude patterns in skip-env-files.zsh.
---glob=!.env
---glob=!.env[!.]*
---glob=!.env.e
---glob=!.env.[!e]*
---glob=!.env.e[!x]*

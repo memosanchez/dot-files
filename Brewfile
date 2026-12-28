@@ -25,11 +25,10 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 # Lightweight JSON processor
-# Referenced in: claude/settings.json (statusLine command), tests/settings-test.sh
+# Referenced in: claude/settings.json (statusLine command, PreToolUse hook), tests/
 brew "jq"
 
 # Fast regex-based code search tool
-# Referenced in: claude/hooks/skip-env-files.ripgreprc, tests/skip-env-files-test.sh
 brew "ripgrep"
 
 # Shell script linter; unpinned so a new release's checks surface new bugs

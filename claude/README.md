@@ -51,11 +51,11 @@ There is no `effortLevel` here on purpose. In user settings, Claude Code ignores
   - Opening or editing sensitive files (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`) in any project. `//**/` covers the whole computer; `**/` would cover only the project the session starts in
 
 #### Hooks
-`hooks/skip-env-files.zsh` makes Claude's `grep` and `rg` skip files whose names start with `.env`, except `.env.example` and other `.env.ex*` names. A `SessionStart` hook adds its lines to every session, subagents included. Without them, a search over a folder that holds a `.env` file prints its lines, because the `Read` deny rules don't stop that.
+`hooks/refuse-env-searches.jq` refuses a Bash search that can print lines from a `.env` file, and tells Claude how to search without them. The `Read` deny rules [don't stop a search of the folder that holds one](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover). It runs before every Bash command, in subagents too.
 
-Claude isn't told that anything was skipped. `.env` files are still searched by `command grep`, by a `grep` that another command starts (`find -exec`, `xargs`, `timeout`, `bash -c`), by `rg -g` with a pattern that matches them, such as `'*'`, and by a script that opens the file itself.
-
-The hook saves the lines to [`CLAUDE_ENV_FILE`](https://code.claude.com/docs/en/hooks#persist-environment-variables). They adjust the [`ugrep` that Claude's shell runs as `grep`](https://code.claude.com/docs/en/tools-reference#glob-tool-behavior). If an update switches to another tool, they leave `grep` alone, so that half stops working without a warning.
+- **Refused:** `grep -r`, `rg --hidden` and `rg -uu`.
+- **Allowed:** the same searches when they leave `.env` files out (`--exclude='.env*'`) or only read other file types (`--include='*.ts'`), and plain `rg`, which skips hidden files.
+- **Not caught:** a search that doesn't use those flags, such as `find -exec grep`, `xargs grep` or `rg -g '*'`, and a script that opens the file itself.
 
 #### Plugins
 Entries come from the `claude-plugins-official` marketplace unless noted.

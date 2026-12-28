@@ -115,12 +115,13 @@
     ]
   },
   "hooks": {
-    "SessionStart": [
+    "PreToolUse": [
       {
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "cat ~/.claude/hooks/skip-env-files.zsh >> \"$CLAUDE_ENV_FILE\""
+            "command": "jq -cf ~/.claude/hooks/refuse-env-searches.jq"
           }
         ]
       }

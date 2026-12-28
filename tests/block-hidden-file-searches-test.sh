@@ -60,6 +60,8 @@ ignores 'grep -er /repo/file.txt'
 ignores 'grep -- -r /repo/file.txt'
 ignores 'git grep -r needle'
 ignores 'git commit -m "stop using grep -r here"'
+ignores 'git commit -m "say that \`grep -r\` is refused"'
+ignores "grep -n -e '-r' /repo/setup.sh"
 ignores "ssh host 'cd /srv; grep -r needle .'"
 ignores 'docker exec app grep -r needle /srv'
 ignores $'cat > notes.md <<\'END\'\nRun this:\ngrep -r needle .\nEND'
@@ -77,6 +79,8 @@ denies 'rg -ng "*.{env,ts}" needle /repo'
 denies 'rg needle /repo --iglob "*.local"'
 denies 'rg -tsh needle /repo'
 denies 'rg --type sh needle /repo'
+denies 'rg -tall needle /repo'
+denies 'rg -g .env.production needle /repo'
 
 echo "— rg as it comes —"
 ignores 'rg needle /repo'
@@ -89,6 +93,7 @@ ignores 'rg -t ts needle /repo'
 ignores 'rg -e.hidden /repo/src'
 ignores 'rg -r replacement needle /repo'
 ignores 'rg "foo --hidden bar" /repo'
+ignores "rg -e '--hidden' /repo/docs"
 
 echo ""
 echo "$tests tests, $failures failure(s)"

@@ -1,6 +1,6 @@
 ## Bash paths
 
-Bash already runs in the session working directory: pass every file and directory argument as an absolute path instead of prefixing a `cd`. Outside auto mode, a relative path after a `cd` prompts for approval. Search with plain `rg`: a hook refuses `grep -r` and any search told to include hidden files, because those print secrets from `.env` files. Explore and Plan subagents never load this file, so restate both rules in the prompt of any subagent that will run shell searches.
+Bash already runs in the session working directory: pass every file and directory argument as an absolute path instead of prefixing a `cd`. Outside auto mode, a relative path after a `cd` prompts for approval. Search with plain `rg`: a hook refuses `grep -r`, and `rg` told to include hidden files, because both can print secrets from a `.env` file. Explore and Plan subagents never load this file, so restate both rules in the prompt of any subagent that will run shell searches.
 
 ## Working agreements
 

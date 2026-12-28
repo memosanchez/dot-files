@@ -51,11 +51,9 @@ There is no `effortLevel` here on purpose. In user settings, Claude Code ignores
   - Sensitive file reads (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`)
 
 #### Hooks
-`hooks/block-hidden-file-searches.sh` runs before every Bash call, in the main session and in subagents. It refuses `grep -r`, and `rg` when it's told to include hidden files, then tells Claude to use plain `rg`. The `Read` deny rules don't stop those searches, so one over a folder that holds a `.env` file prints its lines.
+`hooks/block-hidden-file-searches.sh` runs before every Bash call, in the main session and in subagents. It refuses `grep -r`, and `rg` when it's told to include hidden files, then tells Claude to use plain `rg`. The `Read` deny rules don't stop those searches, so one over a folder that holds a `.env` file prints its lines. A `.gitignore` entry doesn't help when it's in a parent folder: Claude Code's `grep` then prints the ignored file too.
 
-It catches the ordinary ways to write such a search, not every way to read a secret. A script that opens `.env` still gets through, and so does `rg` when it's given the file's path. See https://code.claude.com/docs/en/hooks#pretooluse.
-
-Rex adds its own `SessionStart` hook to the live file, and `setup.sh` keeps it.
+It catches the ordinary ways to write such a search, not every way to read a secret. A script that opens `.env` still gets through, and so do `xargs grep` and `rg` when it's given the file's path. See https://code.claude.com/docs/en/hooks#pretooluse.
 
 #### Plugins
 Entries come from the `claude-plugins-official` marketplace unless noted.

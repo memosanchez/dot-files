@@ -185,16 +185,6 @@ if [ "$#" -gt 0 ]; then
   exit 64
 fi
 
-# Create timestamped backup directory
-backup_directory="$backup_root/$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$backup_directory"
-echo "📦 Creating backup at: $backup_directory"
-
-# Sweep empty backup dirs on any exit (including cancelled or failed runs)
-# so --restore only ever lists sets that contain something
-trap 'find "$backup_directory" -type d -empty -delete 2>/dev/null || true' EXIT
-
-
 # Check if script directory exists and perform git pull
 if [ -d "$script_directory" ]; then
   cd "$script_directory" || { echo "❌ Oops! Couldn't access the script directory."; exit 1; }
@@ -211,8 +201,26 @@ if [ -d "$script_directory" ]; then
   fi
 
   echo "🔄 Fetching the latest updates from the repository..."
+  version_before_pull="$(git rev-parse HEAD:setup.sh)"
   git pull origin main --quiet || { echo "❌ Git pull failed. Are you connected to the internet?"; exit 1; }
+
+  # bash keeps running the copy of this file it opened, even after the pull
+  # replaces it, so hand over to the new one. Done before the backup directory
+  # exists because exec skips the EXIT trap that sweeps it.
+  if [ "$(git rev-parse HEAD:setup.sh)" != "$version_before_pull" ]; then
+    echo "🔄 setup.sh was updated. Starting again with the new version..."
+    exec "$script_directory/setup.sh"
+  fi
 fi
+
+# Create timestamped backup directory
+backup_directory="$backup_root/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$backup_directory"
+echo "📦 Creating backup at: $backup_directory"
+
+# Sweep empty backup dirs on any exit (including cancelled or failed runs)
+# so --restore only ever lists sets that contain something
+trap 'find "$backup_directory" -type d -empty -delete 2>/dev/null || true' EXIT
 
 # Install Homebrew and packages
 ## Check if Homebrew is installed, install if missing

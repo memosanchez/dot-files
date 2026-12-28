@@ -308,11 +308,13 @@ echo "🔏 Configuring local commit-signature verification..."
 # Background: README.md "Commit Signature Verification"
 # The colon-separated list mirrors git's --global scope: ~/.gitconfig plus
 # the XDG global config, with the first file that defines a key winning.
+# Every ~/.gitconfig-* on this machine is a work identity; when there are none,
+# the unmatched pattern is skipped like any other missing file.
 "${script_directory}/scripts/configure-signing.sh" \
   "$HOME/.gitconfig:${XDG_CONFIG_HOME:-$HOME/.config}/git/config" \
   "$HOME/.gitconfig.local" \
   "${XDG_CONFIG_HOME:-$HOME/.config}/git/allowed_signers" \
-  "$HOME/.gitconfig-brillian" "$HOME/.gitconfig-work"
+  "$HOME"/.gitconfig-*
 
 # Return to the original directory
 cd "$current_directory" || { echo "❌ Couldn't return to where you started."; exit 1; }

@@ -4,7 +4,7 @@ The `--for agent` output: instructions for the agent that wrote the code.
 
 ## Handoff file
 
-Save the fix list to `~/brillian/handoffs/<repo>-pr<N>-fixes.md`, or `<repo>-<branch>-fixes.md` when there is no PR, and print it in the reply.
+Save the fix list to `~/agent-handoffs/<repo>-pr<N>-fixes.md`, or `<repo>-<branch>-fixes.md` when there is no PR, and print it in the reply.
 
 ## Delivery
 

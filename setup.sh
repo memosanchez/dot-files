@@ -218,7 +218,7 @@ backup_directory="$backup_root/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup_directory"
 echo "📦 Creating backup at: $backup_directory"
 
-# Sweep empty backup dirs on any exit (including cancelled or failed runs)
+# Sweep empty backup dirs on any exit (including interrupted or failed runs)
 # so --restore only ever lists sets that contain something
 trap 'find "$backup_directory" -type d -empty -delete 2>/dev/null || true' EXIT
 

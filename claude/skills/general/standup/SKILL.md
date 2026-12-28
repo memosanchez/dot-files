@@ -31,31 +31,42 @@ never include anything outside the work org.
    ```bash
    # PRs merged on the target day
    gh search prs --author=@me --owner=<ORG> --merged --merged-at=<DAY> \
-     --json number,title,url,repository
+     --json number,title,url,body --jq '.[] | .body |= .[:1500]'
 
-   # All of the user's open PRs
-   gh search prs --author=@me --owner=<ORG> --state=open \
-     --json number,title,url,repository,createdAt,updatedAt
+   # All of the user's open PRs, with the people (not bots) who acted on each
+   gh api graphql -f q="author:@me org:<ORG> is:pr is:open" -f query='
+     query($q: String!) { search(query: $q, type: ISSUE, first: 50) { nodes { ... on PullRequest {
+       number title url isDraft createdAt headRefName body
+       commits(last: 50) { nodes { commit { committedDate messageHeadline author { user { login } } } } }
+       comments(last: 50) { nodes { createdAt author { login __typename } } }
+       reviews(last: 100) { nodes { submittedAt state author { login __typename } } }
+     } } } }' --jq '.data.search.nodes[]
+       | .body |= .[:1500]
+       | .commits = [.commits.nodes[].commit | [.committedDate, .author.user.login, .messageHeadline]]
+       | .comments = [.comments.nodes[] | select(.author.__typename != "Bot") | [.createdAt, .author.login]]
+       | .reviews = [.reviews.nodes[] | select(.author.__typename != "Bot") | [.submittedAt, .author.login, .state]]'
    ```
 
-4. **Sort each open PR into a bucket:**
-   - **Opened on the target day**: goes in the first section as a bullet
-     describing the work.
-   - **Opened earlier, with activity on the target day** (`updatedAt` on or
-     after the target day): check what happened with
-     `gh pr view <N> --repo <ORG>/<repo> --json commits,comments,reviews`.
-     If the user pushed commits or replied on the target day, add a first
-     section bullet about addressing feedback, e.g.
-     `* Addressed review feedback on the financial performance step move :github-pr:[web#254](<pr-url>)`
-   - **Opened earlier, no activity from anyone on the target day**
-     (`updatedAt` before the target day): it is stuck waiting on review.
-     Add a Blockers entry: `* Approval on :github-pr:[<repo>#<number>](<pr-url>)`
+4. **Place each open PR.** It gets a first section bullet when the user opened
+   it, pushed commits or replied on the target day. If it was opened earlier,
+   describe the new work, or say they addressed feedback when it answered a
+   review.
 
-5. **Write the first section.** One bullet per merged or active PR from
-   steps 3 and 4, based on the PR title and description. Start each with a
-   past-tense verb for what the user did ("Fixed", "Added", "Removed"), the
-   way they would say it out loud to a teammate. Name the thing a teammate
-   would recognize, such as the screen or feature, not the internal part that
+   Then give it one place in the later sections, the first that fits:
+   - **Draft**: none.
+   - **A teammate is waiting for an answer**: their latest review or comment
+     is newer than the user's last push or reply, and isn't an approval:
+     "Address review on".
+   - **A teammate approved it** and hasn't asked for changes since: "Merge
+     these in".
+   - **It's waiting on review**: "Merge these in" when the user opened it,
+     pushed or replied on the target day or later, otherwise Blockers.
+
+5. **Write the first section.** One bullet per PR merged in step 3 and per open
+   PR step 4 put here, based on the PR title and description. Start each with a
+   past-tense verb for what the user did ("Fixed", "Added", "Removed"), the way
+   they would say it out loud to a teammate. Name the thing a teammate would
+   recognize, such as the screen or feature, not the internal part that
    changed. Keep it to roughly 12 words, but keep the small words ("the",
    "when", "so") even when that runs a word or two over. Add a brief why only
    when it fits. Do not restate the PR title verbatim or pad with context the
@@ -63,24 +74,27 @@ never include anything outside the work org.
    `:github-pr:[<repo>#<number>](<pr-url>)`.
 
 6. **Write the Today section.**
-   - If any PR in the first section is still open, start with
+   - If step 4 put any PR under "Merge these in", start with
      `* Merge these in :crossed_fingers:`. Under it, add one sub-bullet per
-     open PR, as a short phrase plus the PR link:
+     PR:
      `    * Always-clickable Save button :github-pr:[web#254](<pr-url>)`.
-     A PR listed under Blockers stays only there.
+   - Each PR step 4 put under "Address review on" gets its own bullet:
+     `* Address review on the comps table sort :github-pr:[web#254](<pr-url>)`.
    - The user's started Linear issues (use the Linear tools, filtered to
      assignee = user, state started) that have no open PR each get their own
      top-level bullet: ticket link plus its title or a short phrase. Match
      issues to PRs by the issue identifier in the PR branch name
-     (`gh pr view <N> --repo <ORG>/<repo> --json headRefName`). Linear state
-     can be stale, so first check whether the ticket's branch already merged
+     (`headRefName`). Linear state can be stale, so first check whether the
+     ticket's branch already merged
      (`gh pr list --repo <ORG>/<repo> --state merged --head <gitBranchName>`).
      If it did, leave the ticket out and tell the user, outside the standup
      message, that it looks shipped and probably needs closing.
    - Always end with `* Pull from Backlog`.
 
-7. **Write the Blockers section.** Stale PRs from step 4 appear as
-   `Approval on` entries. Add anything the user explicitly mentions, e.g.
+7. **Write the Blockers section.** Each PR step 4 put here gets a
+   bullet:
+   `* Approval on the staging password rotation :github-pr:[web#254](<pr-url>)`.
+   Add anything the user explicitly mentions, e.g.
    `Alignment on ENG-460 (Welcome screen)`. If there is nothing, write `None`.
 
 8. **Output** the finished message in a fenced code block so it can be
@@ -95,8 +109,8 @@ never include anything outside the work org.
   each, roughly 12 words. Plain everyday words, no semicolons, no em dashes.
 - Linear tickets are always links, with the URL Linear gives for the issue:
   `[ENG-424](https://linear.app/acme/issue/ENG-424)`.
-- Every PR link names its repo, without the org: `web#243`, never just
-  `#243`.
+- Every PR link comes after a few words that say what the PR is, and names
+  its repo, without the org: `web#243`, never just `#243`.
 - `:github-pr:` and `:crossed_fingers:` are Slack emoji codes; keep them as
   literal text.
 
@@ -115,5 +129,5 @@ Today:
 * Pull from Backlog
 
 Blockers:
-* Approval on :github-pr:[web#240](https://github.com/acme/web/pull/240)
+* Approval on the welcome email copy :github-pr:[web#240](https://github.com/acme/web/pull/240)
 ```

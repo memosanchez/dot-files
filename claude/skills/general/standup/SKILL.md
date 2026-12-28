@@ -35,7 +35,7 @@ never include anything outside the work org.
 
    # All of the user's open PRs
    gh search prs --author=@me --owner=<ORG> --state=open \
-     --json number,title,url,repository,isDraft,createdAt,updatedAt
+     --json number,title,url,repository,isDraft,createdAt
    ```
 
 4. **Place each open PR.** Read what happened on it:
@@ -44,22 +44,25 @@ never include anything outside the work org.
    It gets a first section bullet when the user worked on it on the target
    day:
    - **Opened that day**: describe the work.
-   - **Opened earlier, and the user pushed commits or replied that day**: say
-     they addressed feedback, e.g.
+   - **Opened earlier, and the user pushed commits or replied that day**:
+     describe the new work, or say they addressed feedback when it answered a
+     review, e.g.
      `* Addressed review feedback on the financial performance step move :github-pr:[web#254](<pr-url>)`
 
    Then give it one place in the later sections, the first that fits:
    - **Draft** (`isDraft`): none.
-   - **A teammate's latest review is `APPROVED`**: "Merge these in". Bots
-     don't count as teammates, here or below.
-   - **A teammate's review or comment is newer than the user's last push or
-     reply**: "Address review on".
-   - **In the first section**: "Merge these in".
+   - **A teammate is waiting for an answer**: their latest review or comment
+     is newer than the user's last push or reply, and isn't an approval:
+     "Address review on". Bots don't count as teammates, here or below.
+   - **A teammate approved it** and hasn't asked for changes since: "Merge
+     these in".
+   - **In the first section, or opened after the target day**: "Merge these
+     in".
    - **Anything else** is waiting on review: Blockers.
 
-5. **Write the first section.** One bullet per merged or active PR from
-   steps 3 and 4, based on the PR title and description. Start each with a
-   past-tense verb for what the user did ("Fixed", "Added", "Removed"), the
+5. **Write the first section.** One bullet per PR merged in step 3 and per
+   open PR step 4 put here, based on the PR title and description. Start each
+   with a past-tense verb for what the user did ("Fixed", "Added", "Removed"), the
    way they would say it out loud to a teammate. Name the thing a teammate
    would recognize, such as the screen or feature, not the internal part that
    changed. Keep it to roughly 12 words, but keep the small words ("the",

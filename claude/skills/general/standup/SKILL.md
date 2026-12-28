@@ -46,32 +46,34 @@ never include anything outside the work org.
      `gh pr view <N> --repo <ORG>/<repo> --json commits,comments,reviews`.
      If the user pushed commits or replied on the target day, add a first
      section bullet about addressing feedback, e.g.
-     `* Addressed review feedback on the financial performance step move :github-pr:[#254](<pr-url>)`
+     `* Addressed review feedback on the financial performance step move :github-pr:[web#254](<pr-url>)`
    - **Opened earlier, no activity from anyone on the target day**
      (`updatedAt` before the target day): it is stuck waiting on review.
-     Add a Blockers entry: `* Approval on :github-pr:[#<number>](<pr-url>)`
+     Add a Blockers entry: `* Approval on :github-pr:[<repo>#<number>](<pr-url>)`
 
 5. **Write the first section.** One bullet per merged or active PR from
-   steps 3 and 4. Keep each bullet short: a phrase of roughly 12 words or
-   fewer that leads with what changed, based on the PR title and description.
-   Add a brief why only when it fits inside that same short phrase, otherwise
-   leave it out. Do not restate the PR title verbatim or pad with context the
+   steps 3 and 4, based on the PR title and description. Start each with a
+   past-tense verb for what the user did ("Fixed", "Added", "Removed"), the
+   way they would say it out loud to a teammate. Name the thing a teammate
+   would recognize, such as the screen or feature, not the internal part that
+   changed. Keep it to roughly 12 words, but keep the small words ("the",
+   "when", "so") even when that runs a word or two over. Add a brief why only
+   when it fits. Do not restate the PR title verbatim or pad with context the
    reader does not need. End each bullet with the PR link in this exact form:
-   `:github-pr:[#<number>](<pr-url>)`.
+   `:github-pr:[<repo>#<number>](<pr-url>)`.
 
 6. **Write the Today section.**
-   - If any of the user's PRs in the message are still open, start with
+   - If any PR in the first section is still open, start with
      `* Merge these in :crossed_fingers:`. Under it, add one sub-bullet per
-     open PR that has a matching Linear ticket, as a link plus a short
-     phrase: `    * [ENG-475](https://linear.app/acme/issue/ENG-475) always-clickable Save button`.
-     Match PRs to tickets by the issue identifier in the PR branch name
-     (`gh pr view <N> --repo <ORG>/<repo> --json headRefName`). A PR
-     with no ticket in its branch name gets no sub-bullet.
-   - The user's other started Linear issues (use the Linear tools, filtered
-     to assignee = user, state started) that have no matching open PR each
-     get their own top-level bullet: ticket link plus its title or a short
-     phrase. Linear state can be stale, so first check whether the ticket's
-     branch already merged
+     open PR, as a short phrase plus the PR link:
+     `    * Always-clickable Save button :github-pr:[web#254](<pr-url>)`.
+     A PR listed under Blockers stays only there.
+   - The user's started Linear issues (use the Linear tools, filtered to
+     assignee = user, state started) that have no open PR each get their own
+     top-level bullet: ticket link plus its title or a short phrase. Match
+     issues to PRs by the issue identifier in the PR branch name
+     (`gh pr view <N> --repo <ORG>/<repo> --json headRefName`). Linear state
+     can be stale, so first check whether the ticket's branch already merged
      (`gh pr list --repo <ORG>/<repo> --state merged --head <gitBranchName>`).
      If it did, leave the ticket out and tell the user, outside the standup
      message, that it looks shipped and probably needs closing.
@@ -90,10 +92,11 @@ never include anything outside the work org.
   Use `Previously:` instead of `Yesterday:` when the covered day is not
   literally yesterday (e.g. a Monday standup covering Friday).
 - Bullets use `* `. Sub-bullets are indented four spaces. One short phrase
-  each, roughly 12 words or fewer. Lead with the change. Plain everyday
-  words, no semicolons, no em dashes.
+  each, roughly 12 words. Plain everyday words, no semicolons, no em dashes.
 - Linear tickets are always links, with the URL Linear gives for the issue:
   `[ENG-424](https://linear.app/acme/issue/ENG-424)`.
+- Every PR link names its repo, without the org: `web#243`, never just
+  `#243`.
 - `:github-pr:` and `:crossed_fingers:` are Slack emoji codes; keep them as
   literal text.
 
@@ -101,16 +104,16 @@ never include anything outside the work org.
 
 ```
 Yesterday:
-* Required bank data, not just a connection, for the Financials step :github-pr:[#243](https://github.com/acme/web/pull/243)
-* Added an onboarding error boundary for faster step recovery :github-pr:[#244](https://github.com/acme/web/pull/244)
-* Addressed review feedback on the Save & Continue fix :github-pr:[#245](https://github.com/acme/web/pull/245)
+* Required bank data, not just a connection, for the Financials step :github-pr:[web#243](https://github.com/acme/web/pull/243)
+* Added an onboarding error boundary for faster step recovery :github-pr:[web#244](https://github.com/acme/web/pull/244)
+* Addressed review feedback on the Save & Continue fix :github-pr:[web#245](https://github.com/acme/web/pull/245)
 
 Today:
 * Merge these in :crossed_fingers:
-    * [ENG-441](https://linear.app/acme/issue/ENG-441) bank data required for the Financials step
+    * Bank data required for the Financials step :github-pr:[web#243](https://github.com/acme/web/pull/243)
 * [ENG-460](https://linear.app/acme/issue/ENG-460) Add welcome screen to onboarding flow
 * Pull from Backlog
 
 Blockers:
-* Approval on :github-pr:[#240](https://github.com/acme/web/pull/240)
+* Approval on :github-pr:[web#240](https://github.com/acme/web/pull/240)
 ```

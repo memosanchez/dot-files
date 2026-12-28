@@ -1,6 +1,6 @@
 # Used by skip-env-files-in-search.sh. Skips every name that starts with .env,
-# except .env.ex*. A plain --glob=.env.example would limit rg to that file.
+# except .env.ex*, as the hook does for grep. A plain --glob=.env.example would
+# limit rg to that file.
 --glob=!.env
 --glob=!.env[!.]*
---glob=!.env.[!e]*
---glob=!.env.e[!x]*
+--glob=!.env.{e,[!e]*,e[!x]*}

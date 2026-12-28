@@ -13,7 +13,7 @@ trap 'rm -rf "$test_root"' EXIT
 session_env="$test_root/session-env.sh"
 
 mkdir -p "$test_root/app/.config"
-for file in .env .env.local .env.e2e .envrc .env.example .config/ci.yml main.ts; do
+for file in .env .env.e .env.e2e .env.local .envrc .env.example .env.example.web .config/ci.yml main.ts; do
   echo "API_KEY=made-up" > "$test_root/app/$file"
 done
 
@@ -47,13 +47,19 @@ in_session() {
     $1" 2>&1 | sort | xargs)
 }
 
+# Run the hook as a session start does, adding its lines to $session_env
+start_session() {
+  status=0
+  CLAUDE_ENV_FILE="$session_env" "$subject" || status=$?
+  assert_equals "0" "$status" "the hook exits 0"
+}
+
 : > "$session_env"
-assert_equals "app/.config/ci.yml app/.env app/.env.e2e app/.env.example app/.env.local app/.envrc app/main.ts" \
+assert_equals "app/.config/ci.yml app/.env app/.env.e app/.env.e2e app/.env.example app/.env.example.web app/.env.local app/.envrc app/main.ts" \
   "$(in_session 'grep -rl API_KEY app')" "without the hook, grep finds .env files"
 
-CLAUDE_ENV_FILE="$session_env" "$subject" || true
-
-safe="app/.config/ci.yml app/.env.example app/main.ts"
+start_session
+safe="app/.config/ci.yml app/.env.example app/.env.example.web app/main.ts"
 
 echo "— grep —"
 assert_equals "$safe" "$(in_session 'grep -rl API_KEY app')" "skips .env files in a folder"
@@ -65,17 +71,19 @@ echo "— rg —"
 assert_equals "app/main.ts" "$(in_session 'rg -l API_KEY app')" "still skips every hidden file by default"
 assert_equals "$safe" "$(in_session 'rg -l --hidden API_KEY app')" "skips .env files with --hidden"
 assert_equals "$safe" "$(in_session 'rg -l -uu API_KEY app')" "skips them with -uu"
-assert_equals "app/.config/ci.yml app/.env.example" \
+assert_equals "app/.config/ci.yml app/.env.example app/.env.example.web" \
   "$(in_session "rg -l --hidden -g '!*.ts' API_KEY app")" "skips them alongside another exclusion"
 
 echo "— a session that starts more than once —"
 # SessionStart also runs on resume, /clear and compaction, and adds its lines again
-CLAUDE_ENV_FILE="$session_env" "$subject" || true
+start_session
 assert_equals "$safe" "$(in_session 'grep -rl API_KEY app')" "grep still works"
 
-echo "— a Claude Code without its own grep —"
+echo "— a Claude Code with a different grep —"
+claude_grep='grep() { rg "$@"; }'
+assert_equals "API_KEY" "$(in_session 'echo API_KEY | grep API_KEY')" "leaves another tool alone"
 claude_grep=""
-assert_equals "grep is /usr/bin/grep" "$(in_session 'PATH=/usr/bin:/bin; whence -v grep')" "leaves grep alone"
+assert_equals "API_KEY" "$(in_session 'echo API_KEY | grep API_KEY')" "leaves the system's grep alone"
 
 echo ""
 echo "$tests tests, $failures failure(s)"

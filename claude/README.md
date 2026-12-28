@@ -51,11 +51,11 @@ There is no `effortLevel` here on purpose. In user settings, Claude Code ignores
   - Opening or editing sensitive files (`.env`, `.pem`, `.key`, secrets, credentials, `.aws`, `.ssh`) in any project. `//**/` covers the whole computer; `**/` would cover only the project the session starts in
 
 #### Hooks
-`hooks/skip-env-files-in-search.sh` runs when a session starts. It makes Claude's `grep` and `rg` skip `.env` files, but not `.env.example`, in the main session and in subagents. The `Read` deny rules don't stop a search over the folder that holds a `.env` file, and Claude Code's own `grep` includes hidden files.
+`hooks/skip-env-files-in-search.sh` runs when a session starts. It makes Claude's `grep` and `rg` skip files whose names start with `.env`, except `.env.example` and other `.env.ex*` names, in the main session and in subagents. The `Read` deny rules don't stop a search over the folder that holds a `.env` file, and Claude Code's own `grep` includes hidden files.
 
-Claude isn't told that anything was skipped. These still search `.env` files: `xargs grep`, `timeout 60 grep -r`, `rg -g '*'`, and a script that opens the file itself.
+Claude isn't told that anything was skipped. `.env` files are still searched by a `grep` that another command starts (`find -exec`, `xargs`, `timeout`, `bash -c`), by `egrep` and `fgrep`, by `rg -g` with a pattern that matches them, such as `'*'`, and by a script that opens the file itself.
 
-The hook saves its lines to [`CLAUDE_ENV_FILE`](https://code.claude.com/docs/en/hooks#persist-environment-variables). Claude Code's own `grep` is a shell function that its docs don't describe. If an update removes it, the `grep` half stops working without a warning.
+The hook saves its lines to [`CLAUDE_ENV_FILE`](https://code.claude.com/docs/en/hooks#persist-environment-variables). Claude Code's own `grep` is a shell function that its docs don't describe. If an update removes or replaces it, the hook leaves `grep` alone, so that half stops working without a warning.
 
 #### Plugins
 Entries come from the `claude-plugins-official` marketplace unless noted.
